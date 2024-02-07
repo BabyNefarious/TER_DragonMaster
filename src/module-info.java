@@ -1,0 +1,2 @@
+module ter_DragonMaster {
+}
