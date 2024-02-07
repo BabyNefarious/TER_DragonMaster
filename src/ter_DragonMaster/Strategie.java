@@ -2,7 +2,7 @@ package ter_DragonMaster;
 
 import java.util.ArrayList;
 
-//Classe représentant une stratégie de jeu
+// Cette classe sert à implémenter les stratégies qui seront utilisées par les joueurs
 public class Strategie {
 	// Attributs
 	private ArrayList<Carte> jeu_du_joueur = new ArrayList<Carte>();
