@@ -1,14 +1,15 @@
 package ter_DragonMaster;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-// Cette classe permet de créer le plateau de jeu
+// Cette classe permet de créer le terrain de jeu
 // et de vérifier que les cartes sont jouées à des emplacements valides
 public class PlateauDeJeu {
 	
 	// Attributs
-	private Carte[][] plateau;
+	private Carte[][] terrain;
 	private static int taille = 7;
 	private static int centre = 3;
 	private Set<Integer> colonnes_interdites = new HashSet<Integer>(); // Pour stocker les colonnes exclues du jeu
@@ -17,16 +18,16 @@ public class PlateauDeJeu {
 	// Constructeur
     public PlateauDeJeu(int taille) 
     {
-        plateau = new Carte[taille][taille];
+    	terrain = new Carte[taille][taille];
     }
     
     // Getters et setters
-    public Carte[][] getPlateau() {
-		return plateau;
+    public Carte[][] getTerrain() {
+		return terrain;
 	}
 
-	public void setPlateau(Carte[][] plateau) {
-		this.plateau = plateau;
+	public void setTerrain(Carte[][] terrain) {
+		this.terrain = terrain;
 	}
 
 	public static int getTaille() {
@@ -61,14 +62,14 @@ public class PlateauDeJeu {
 		this.lignes_interdites = lignes_interdites;
 	}
 
-	// La première carte est toujours placée au centre du plateau
+	// La première carte est toujours placée au centre du terrain
     public void placerPremiereCarte(Carte carte) {
-        plateau[this.centre][this.centre] = carte;
+        terrain[this.centre][this.centre] = carte;
     }
     
-    // Méthode pour placer une carte sur le plateau
+    // Méthode pour placer une carte sur le terrain
     public void placerCarte(Carte carte, int ligne, int colonne) {
-        if (ligne >= 0 && ligne < plateau.length && colonne >= 0 && colonne < plateau[0].length) 
+        if (ligne >= 0 && ligne < terrain.length && colonne >= 0 && colonne < terrain[0].length) 
         {
         	if(caseOccupee(ligne, colonne))
         	{
@@ -87,7 +88,7 @@ public class PlateauDeJeu {
         	}
         	if (caseAdjacenteOccupee(ligne, colonne) == true)
         	{
-        		plateau[ligne][colonne] = carte;
+        		terrain[ligne][colonne] = carte;
         		{
         			mettreAJourColonnesInterdites(colonne);
         			mettreAJourLignesInterdites(ligne);
@@ -101,13 +102,13 @@ public class PlateauDeJeu {
         } 
         else 
         {
-            System.out.println("Position en dehors du plateau de jeu !");
+            System.out.println("Position en dehors du terrain de jeu !");
         }
     }
     
     public boolean caseOccupee(int ligne, int colonne)
     {
-    	if (plateau[ligne][colonne] == null)
+    	if (terrain[ligne][colonne] == null)
     	{
     		return false;
     	}
@@ -117,16 +118,16 @@ public class PlateauDeJeu {
     // Méthode pour vérifier si une case adjacente est occupée par une carte
     // à la ligne et à la colonne indiquées
     public boolean caseAdjacenteOccupee(int ligne, int colonne) {
-        if (ligne > 0 && plateau[ligne - 1][colonne] != null) {
+        if (ligne > 0 && terrain[ligne - 1][colonne] != null) {
             return true; // Case au-dessus
         }
-        if (ligne < taille - 1 && plateau[ligne + 1][colonne] != null) {
+        if (ligne < taille - 1 && terrain[ligne + 1][colonne] != null) {
             return true; // Case en-dessous
         }
-        if (colonne > 0 && plateau[ligne][colonne - 1] != null) {
+        if (colonne > 0 && terrain[ligne][colonne - 1] != null) {
             return true; // Case à gauche
         }
-        if (colonne < taille - 1 && plateau[ligne][colonne + 1] != null) {
+        if (colonne < taille - 1 && terrain[ligne][colonne + 1] != null) {
             return true; // Case à droite
         }
         return false;
@@ -165,27 +166,50 @@ public class PlateauDeJeu {
         return lignes_interdites.contains(ligne);
     }
     
-    // Méthode pour afficher le plateau de jeu
+    // Méthode pour afficher le terrain de jeu
     public void afficherPlateau() {
-        for (int i = 0; i < plateau.length; i++) {
-            for (int j = 0; j < plateau[0].length; j++) {
-                if (plateau[i][j] != null) {
-                    System.out.print("[" + plateau[i][j].getValeur() + "] ");
+        for (int i = 0; i < terrain.length; i++) {
+            for (int j = 0; j < terrain[0].length; j++) {
+                if (terrain[i][j] != null) {
+                    System.out.print("[" + terrain[i][j].getValeur() + "] ");
                 } else {
                 	if ( (colonnes_interdites != null) && estColonneInterdite(j) == true ) {
-                        System.out.print("[/] ");
+                        System.out.print(" ");
                     }
                 	else if( (lignes_interdites != null) && estLigneInterdite(i) == true )
                 	{
-                		System.out.print("[/] ");
+                		System.out.print(" ");
                 	}
                 	else {
                         System.out.print("[ ] ");
                     }
                 }
             }
+            
             System.out.println();
         }
+        System.out.println();
     }
+    
+    public void afficherLesJeuxDesJoueurs(ArrayList<Carte> jeu_du_joueur0, ArrayList<Carte> jeu_du_joueur1) {
+        int tailleMax = Math.max(jeu_du_joueur0.size(), jeu_du_joueur1.size());
+
+        System.out.println("Jeu du joueur 0                           Jeu du joueur 1  ");
+        System.out.println("--------------------------------    --------------------------------");
+
+        for (int i = 0; i < tailleMax; i++) {
+            String carte0 = (i < jeu_du_joueur0.size()) ? jeu_du_joueur0.get(i).toString() : "   ";
+            System.out.print(carte0);
+            // Gestion de l'indentation dynamique (lorsqu'une carte de jeu_du_joueur0 est jouée)
+            int longueurCarte0 = carte0.length();
+            for (int j = 0; j < 10 - longueurCarte0; j++) {
+                System.out.print(" ");
+            }
+            String carte1 = (i < jeu_du_joueur1.size()) ? jeu_du_joueur1.get(i).toString() : "   ";
+            System.out.println("                                " + carte1);
+        }
+        System.out.println();
+    }
+
     
 }

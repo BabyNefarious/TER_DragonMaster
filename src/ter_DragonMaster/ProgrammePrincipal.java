@@ -8,71 +8,63 @@ public class ProgrammePrincipal {
         // Création d'un plateau de jeu de taille 7x7
         PlateauDeJeu plateau = new PlateauDeJeu(7);
         
+        
         // Création des 2 joueurs
         Joueur joueur0 = new Joueur("007");
         Joueur joueur1 = new Joueur("Betise1");
         ArrayList<Joueur> liste_joueurs = new ArrayList<Joueur>();
         liste_joueurs.add(joueur0);
         liste_joueurs.add(joueur1);
+        ArrayList<Carte> jeu_du_joueur0 = (ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur();
+        ArrayList<Carte> jeu_du_joueur1 = (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur();
 
         // Création de quelques cartes
         // Attention la distribution ne supporte que 2 joueurs et 16 cartes pour l'instant
         Distribution distribution_du_jeu = new Distribution(liste_joueurs, 16);
         
-        // Les joueurs """jouent"""
+        // Les joueurs """jouent""" une partie de 16 tours, le joueur0 commence toujours
         for(int i = 0; i < 16; i++)
         {
+        	plateau.afficherLesJeuxDesJoueurs(jeu_du_joueur0, jeu_du_joueur1);
+            plateau.afficherPlateau();
+            System.out.println("tour " + (i+1));
         	if(i%2 == 0)
         	{
-        		Carte carte_a_jouer = liste_joueurs.get(0).getJeu_du_joueur().get(i/2);
-        		ArrayList<Carte> jeu_du_joueur0 = (ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur();
+        		System.out.println("au joueur 0 de jouer");
+        		Carte carte_a_jouer = liste_joueurs.get(0).getJeu_du_joueur().get(0);
+        		
+        		
+        		// Quelle que soit la première carte sélectionnée par la stratégie du joueur0,
+        		// elle est toujours jouée au centre du plateau
         		if(i == 0)
         		{
         			plateau.placerPremiereCarte(carte_a_jouer);
+        			joueur0.supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
         		}
         		else
         		{
-        			System.out.println("tour joueur 0");
+        			
         			Strategie super_bonne_strat_0 = new Strategie(plateau, jeu_du_joueur0);
         			super_bonne_strat_0.jouerCarteSurPremierePositionValide(carte_a_jouer);
+        			joueur0.supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
         		}
         	}
         	else
         	{
-        		Carte carte_a_jouer = liste_joueurs.get(1).getJeu_du_joueur().get((i-1)/2);
-        		System.out.println("tour joueur 1");
-        		ArrayList<Carte> jeu_du_joueur1 = (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur();
+        		Carte carte_a_jouer = liste_joueurs.get(1).getJeu_du_joueur().get(0);
+        		System.out.println("au joueur 1 de jouer");
+        		
         		Strategie super_bonne_strat_1 = new Strategie(plateau, jeu_du_joueur1);
         		super_bonne_strat_1.jouerCarteSurPremierePositionValide(carte_a_jouer);
+        		joueur1.supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
         	}
+        	
         }
-        
-        // Entre les commentaires de zone se trouve mon test de base
-        // pour vérifier le bon fonctionnement du plateau de jeu
-        /*
-        Carte carte0 = new Carte(0);
-        Carte carte1 = new Carte(1);
-        Carte carte2 = new Carte(2);
-        Carte carte3 = new Carte(3);
-        Carte carte4 = new Carte(0);
-
-        // Placement des cartes sur le plateau
-        plateau.placerPremiereCarte(carte0);	// La première carte est toujours placée au centre du plateau
-        plateau.placerCarte(carte1, 2, 3);
-        plateau.placerCarte(carte2, 4, 5);
-        plateau.placerCarte(carte3, 0, 1);
-        plateau.placerCarte(carte4, 3, 4);
-        plateau.placerCarte(carte4, 3, 5);
-        plateau.placerCarte(carte4, 3, 6);
-        plateau.placerCarte(carte4, 3, 2);
-        plateau.placerCarte(carte1, 1, 3);
-        plateau.placerCarte(carte1, 0, 3);
-        plateau.placerCarte(carte1, 4, 3);
-        plateau.placerCarte(carte2, 3, 3);
-        */
 
         // Affichage du plateau de jeu
         plateau.afficherPlateau();
+        // Calcul des points de la partie qui a eu lieu
+        Partie partie_en_cours = new Partie(liste_joueurs, plateau);
     }
 
 }
