@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-// Cette classe permet de créer le terrain de jeu
-// et de vérifier que les cartes sont jouées à des emplacements valides
+// Cette classe permet de crï¿½er le terrain de jeu
+// et de vï¿½rifier que les cartes sont jouï¿½es ï¿½ des emplacements valides
 public class PlateauDeJeu {
 	
 	// Attributs
@@ -62,29 +62,29 @@ public class PlateauDeJeu {
 		this.lignes_interdites = lignes_interdites;
 	}
 
-	// La première carte est toujours placée au centre du terrain
+	// La premiï¿½re carte est toujours placï¿½e au centre du terrain
     public void placerPremiereCarte(Carte carte) {
         terrain[this.centre][this.centre] = carte;
     }
     
-    // Méthode pour placer une carte sur le terrain
-    public void placerCarte(Carte carte, int ligne, int colonne) {
+    // Mï¿½thode pour placer une carte sur le terrain
+    public boolean placerCarte(Carte carte, int ligne, int colonne) {
         if (ligne >= 0 && ligne < terrain.length && colonne >= 0 && colonne < terrain[0].length) 
         {
         	if(caseOccupee(ligne, colonne))
         	{
-        		System.out.println("Position invalide car la case est déjà occupée par une carte !");
-        		return;
+        		System.out.println("Position invalide car la case est dï¿½jï¿½ occupï¿½e par une carte !");
+        		return false;
         	}
         	if(estColonneInterdite(colonne))
         	{
-        		System.out.println("Position invalide car la colonne cible est désormais interdite !");
-        		return;
+        		System.out.println("Position invalide car la colonne cible est dï¿½sormais interdite !");
+        		return false;
         	}
         	if(estLigneInterdite(ligne))
         	{
-        		System.out.println("Position invalide car la ligne cible est désormais interdite !");
-        		return;
+        		System.out.println("Position invalide car la ligne cible est dï¿½sormais interdite !");
+        		return false;
         	}
         	if (caseAdjacenteOccupee(ligne, colonne) == true)
         	{
@@ -93,16 +93,19 @@ public class PlateauDeJeu {
         			mettreAJourColonnesInterdites(colonne);
         			mettreAJourLignesInterdites(ligne);
         		}
+        		return true;
         		
         	}
         	else 
             {
-                System.out.println("Position invalide car pas de carte déjà jouée adjacente !");
+                System.out.println("Position invalide car pas de carte dï¿½jï¿½ jouï¿½e adjacente !");
+                return false;
             }
         } 
         else 
         {
             System.out.println("Position en dehors du terrain de jeu !");
+            return false;
         }
     }
     
@@ -115,8 +118,8 @@ public class PlateauDeJeu {
     	return true;
     }
     
-    // Méthode pour vérifier si une case adjacente est occupée par une carte
-    // à la ligne et à la colonne indiquées
+    // Mï¿½thode pour vï¿½rifier si une case adjacente est occupï¿½e par une carte
+    // ï¿½ la ligne et ï¿½ la colonne indiquï¿½es
     public boolean caseAdjacenteOccupee(int ligne, int colonne) {
         if (ligne > 0 && terrain[ligne - 1][colonne] != null) {
             return true; // Case au-dessus
@@ -125,48 +128,48 @@ public class PlateauDeJeu {
             return true; // Case en-dessous
         }
         if (colonne > 0 && terrain[ligne][colonne - 1] != null) {
-            return true; // Case à gauche
+            return true; // Case ï¿½ gauche
         }
         if (colonne < taille - 1 && terrain[ligne][colonne + 1] != null) {
-            return true; // Case à droite
+            return true; // Case ï¿½ droite
         }
         return false;
     }
     
-    // Méthode pour mettre à jour les colonnes interdites
+    // Mï¿½thode pour mettre ï¿½ jour les colonnes interdites
     private void mettreAJourColonnesInterdites(int colonne) {
         if (!colonnes_interdites.contains(colonne)) {
-        	//colonnes_interdites.add(colonne); // Marquer la colonne comme jouée
+        	//colonnes_interdites.add(colonne); // Marquer la colonne comme jouï¿½e
             if (colonne <= 2) {
-                colonnes_interdites.add(colonne + 4); // Marquer la colonne à 4 cases de distance comme interdite
+                colonnes_interdites.add(colonne + 4); // Marquer la colonne ï¿½ 4 cases de distance comme interdite
             } else if (colonne >= 4) {
-            	colonnes_interdites.add(colonne - 4); // Marquer la colonne à 4 cases de distance comme interdite
+            	colonnes_interdites.add(colonne - 4); // Marquer la colonne ï¿½ 4 cases de distance comme interdite
             }
         }
     }
     
-    // Toujours vérifier que colonnes_interdites n'est pas null
+    // Toujours vï¿½rifier que colonnes_interdites n'est pas null
     public boolean estColonneInterdite(int colonne) {
         return colonnes_interdites.contains(colonne);
     }
     
-    // Méthode pour mettre à jour les lignes interdites
+    // Mï¿½thode pour mettre ï¿½ jour les lignes interdites
     private void mettreAJourLignesInterdites(int ligne) {
         if (!lignes_interdites.contains(ligne)) {
             if (ligne <= 2) {
-            	lignes_interdites.add(ligne + 4); // Marquer la ligne à 4 cases de distance comme interdite
+            	lignes_interdites.add(ligne + 4); // Marquer la ligne ï¿½ 4 cases de distance comme interdite
             } else if (ligne >= 4) {
-            	lignes_interdites.add(ligne - 4); // Marquer la ligne à 4 cases de distance comme interdite
+            	lignes_interdites.add(ligne - 4); // Marquer la ligne ï¿½ 4 cases de distance comme interdite
             }
         }
     }
     
-    // Toujours vérifier que lignes_interdites n'est pas null
+    // Toujours vï¿½rifier que lignes_interdites n'est pas null
     public boolean estLigneInterdite(int ligne) {
         return lignes_interdites.contains(ligne);
     }
     
-    // Méthode pour afficher le terrain de jeu
+    // Mï¿½thode pour afficher le terrain de jeu
     public void afficherPlateau() {
         for (int i = 0; i < terrain.length; i++) {
             for (int j = 0; j < terrain[0].length; j++) {
@@ -200,13 +203,27 @@ public class PlateauDeJeu {
         for (int i = 0; i < tailleMax; i++) {
             String carte0 = (i < jeu_du_joueur0.size()) ? jeu_du_joueur0.get(i).toString() : "   ";
             System.out.print(carte0);
-            // Gestion de l'indentation dynamique (lorsqu'une carte de jeu_du_joueur0 est jouée)
+            // Gestion de l'indentation dynamique (lorsqu'une carte de jeu_du_joueur0 est jouï¿½e)
             int longueurCarte0 = carte0.length();
             for (int j = 0; j < 10 - longueurCarte0; j++) {
                 System.out.print(" ");
             }
             String carte1 = (i < jeu_du_joueur1.size()) ? jeu_du_joueur1.get(i).toString() : "   ";
             System.out.println("                                " + carte1);
+        }
+        System.out.println();
+    }
+    
+    public void afficherLeJeuDeUnSeulJoueur(ArrayList<Carte> jeu_du_joueur) {
+    	System.out.println("Jeu du joueur:");
+        System.out.println("--------------------------------");
+
+        for (int i = 0; i < jeu_du_joueur.size(); i++) {
+            String carte0 = jeu_du_joueur.get(i).toString();
+            System.out.print("Carte numÃ©ro ");
+            System.out.print(i+1);
+            System.out.print(", ");
+            System.out.println(carte0);
         }
         System.out.println();
     }
