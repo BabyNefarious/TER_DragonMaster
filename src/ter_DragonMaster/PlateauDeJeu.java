@@ -171,7 +171,16 @@ public class PlateauDeJeu {
     
     // M�thode pour afficher le terrain de jeu
     public void afficherPlateau() {
+    	for (int i = 0; i < terrain.length; i++) {
+    		if ( (colonnes_interdites == null) || estColonneInterdite(i) == false) {
+    			System.out.print("   " + (i+1));
+            }
+    	}
+    	System.out.println();
         for (int i = 0; i < terrain.length; i++) {
+        	if ( (lignes_interdites == null) || estLigneInterdite(i) == false ) {
+        		System.out.print((i+1) + " ");
+            }
             for (int j = 0; j < terrain[0].length; j++) {
                 if (terrain[i][j] != null) {
                     System.out.print("[" + terrain[i][j].getValeur() + "] ");

@@ -1,10 +1,13 @@
 package ter_DragonMaster;
 
 import java.util.List;
+import java.util.Scanner;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collections;
 
-// Cette classe créer, mélange et distribue les cartes aux deux joueurs
+// Cette classe crï¿½er, mï¿½lange et distribue les cartes aux deux joueurs
 public class Distribution implements InterfaceDistribution
 {
 	// Attributs
@@ -13,20 +16,24 @@ public class Distribution implements InterfaceDistribution
 	private int nombre_de_cartes = 16;
 	
 	// Constructeur
-	public Distribution(ArrayList<Joueur> liste_joueurs, int nombre_de_cartes)
+	public Distribution(ArrayList<Joueur> liste_joueurs, int nombre_de_cartes, boolean aleatoire)
 	{
 		this.liste_joueurs = liste_joueurs;
 		this.nombre_de_cartes = nombre_de_cartes;
 		
-		//(comme j'utilise modulo, il y aura en général un peu plus de 0 et de 1 que de 2 ou de 3)
-		creationDesCartes();
-		melanger();
-		distribuer();
+		//(comme j'utilise modulo, il y aura en gï¿½nï¿½ral un peu plus de 0 et de 1 que de 2 ou de 3)
+		if (aleatoire) {
+			creationDesCartes();
+			melanger();
+			distribuer();
+		} else {
+			distribuerDepuisFichier();
+		}
 		
 		// Distribution des cartes
 	}
 	
-	// Méthodes de l'interface InterfaceDistribution
+	// Mï¿½thodes de l'interface InterfaceDistribution
 	@Override
 	public List<Carte> getCartes() {
 		// TODO Auto-generated method stub
@@ -73,8 +80,8 @@ public class Distribution implements InterfaceDistribution
 	public void distribuer() {
 		for(int i = 0; i < nombre_de_cartes; i++)
 		{
-			// On distribue une carte sur 2 à chaque joueur
-			// Le jeu doit avoir été mélangé sinon il n'y a pas de "random"
+			// On distribue une carte sur 2 ï¿½ chaque joueur
+			// Le jeu doit avoir ï¿½tï¿½ mï¿½langï¿½ sinon il n'y a pas de "random"
 			if(i%2 == 0)
 			{
 				liste_joueurs.get(0).getJeu_du_joueur().add(liste_cartes.get(i));
@@ -85,6 +92,26 @@ public class Distribution implements InterfaceDistribution
 			}
 		}
 		
+	}
+	
+	public void distribuerDepuisFichier() {
+		int i = 0;
+		try {
+		      File fichierDist = new File("./data/dist.txt");
+		      Scanner scanDist = new Scanner(fichierDist);
+		      scanDist.nextLine();
+		      while (scanDist.hasNextLine()) {
+		    	  String[] ligne = scanDist.nextLine().split(":"); // On rÃ©cupÃ¨re le numÃ©ro de joueur et la valeur de la carte
+		    	  Carte nouvelle_carte = new Carte(Integer.parseInt(ligne[1]));
+		    	  nouvelle_carte.setNom("Carte_" + i);
+		    	  liste_cartes.add(nouvelle_carte);
+		    	  liste_joueurs.get(Integer.parseInt(ligne[0])).getJeu_du_joueur().add(liste_cartes.get(i));
+		    	  i += 1;
+		      }
+		      scanDist.close();
+		} catch (FileNotFoundException e) {
+		      e.printStackTrace();
+		}
 	}
 
 }

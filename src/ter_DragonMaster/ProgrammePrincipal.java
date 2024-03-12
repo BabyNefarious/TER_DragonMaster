@@ -1,18 +1,15 @@
 package ter_DragonMaster;
 
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Scanner;
-
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
 
 public class ProgrammePrincipal {
 
 	public static void main(String[] args) {
+		
+
+        Scanner choix = new Scanner(System.in); // Récupère le texte entré
+        boolean choix_correct = false; // Utilisé pour vérifier que le texte entré est correct
 		
         // Cr�ation d'un plateau de jeu de taille 7x7
         PlateauDeJeu plateau = new PlateauDeJeu(7);
@@ -27,15 +24,9 @@ public class ProgrammePrincipal {
         ArrayList<Carte> jeu_du_joueur0 = (ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur();
         ArrayList<Carte> jeu_du_joueur1 = (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur();
 
-        // Cr�ation de quelques cartes
-        // Attention la distribution ne supporte que 2 joueurs et 16 cartes pour l'instant
-        Distribution distribution_du_jeu = new Distribution(liste_joueurs, 16);
-        
-        
         // Vérifie si l'on veut jouer ou laisser l'IA jouer
-        Scanner choix = new Scanner(System.in); // Récupère le texte entré
-        boolean choix_correct = false; // Utilisé pour vérifier que le texte entré est correct
         boolean joueur_IA = false; // Utilisé pour vérifier si l'IA ou un humain joue
+        choix_correct = false;
         while (!choix_correct) {
         	System.out.print("Entrez 1 pour jouer manuellement, 2 pour laisser l'IA jouer: ");
         	switch(choix.nextLine()) {
@@ -56,6 +47,35 @@ public class ProgrammePrincipal {
         	}
         
         }
+        System.out.println();
+        
+
+        // Cr�ation de quelques cartes
+        // Attention la distribution ne supporte que 2 joueurs et 16 cartes pour l'instant
+        // On choisit d'abord si la distribution est aléatoire ou prédeterminée par le fichier dist.txt
+        choix_correct = false;
+        while (!choix_correct) {
+        	System.out.print("Entrez 1 pour distribuer les cartes aléatoirement, 2 pour utiliser le fichier dist.txt: ");
+        	switch(choix.nextLine()) {
+        
+        	case "1":
+        		choix_correct = true;
+        		new Distribution(liste_joueurs, 16, true);
+        		break;
+        	
+        	case "2":
+        		choix_correct = true;
+        		new Distribution(liste_joueurs, 16, false);
+        		break;
+        
+        	default:
+	        	System.out.println("Entrez une valeur valide");
+	        	break;
+        	}
+        
+        }
+        System.out.println();       
+        
         
         // Les joueurs """jouent""" une partie de 16 tours, le joueur0 commence toujours
         for(int i = 0; i < 16; i++)
