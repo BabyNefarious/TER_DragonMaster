@@ -2,12 +2,16 @@ package ter_DragonMaster;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
-// Cette classe permet de calculer et stocker le résultat d'une partie
+// Cette classe permet de calculer et stocker le rï¿½sultat d'une partie
 public class Partie {
     // Attributs
     private ArrayList<Joueur> liste_joueurs;
     private PlateauDeJeu plateau;
+    private Joueur vainqueur;
+    private ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
+    private ArrayList<Integer> resultat_par_colonne = new ArrayList<>();
 
     public Partie(ArrayList<Joueur> liste_joueurs, PlateauDeJeu plateau) {
         this.liste_joueurs = liste_joueurs;
@@ -15,30 +19,32 @@ public class Partie {
         afficherResultats();
     }
 
-    // Fonction pour déterminer la zone du terrain sur laquelle on calcule les points
-    // car le terrain est un carré de 7 par 7 mais que l'on joue que sur une portion 4*4
+    // Fonction pour dï¿½terminer la zone du terrain sur laquelle on calcule les points
+    // car le terrain est un carrï¿½ de 7 par 7 mais que l'on joue que sur une portion 4*4
     
     // Fonction pour calculer les points de chaque ligne du terrain
     public void afficherResultats() {
         afficherResultatsLignes();
         afficherResultatsColonnes();
+        comparerResultats();
     }
 
     private void afficherResultatsLignes() {
         int taille = plateau.getTerrain().length;
         for (int i = 0; i < taille; i++) {
-            int somme_lignes = 0;
-            ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
+            int somme_ligne = 0;
+            ArrayList<Integer> valeurs_lignes_valides = new ArrayList<>();
             for (int j = 0; j < plateau.getTerrain()[i].length; j++) {
                 if (plateau.getTerrain()[i][j] != null) {
                     int case_valide = plateau.getTerrain()[i][j].getValeur();
-                    somme_lignes += case_valide;
-                    resultat_par_ligne.add(case_valide);
+                    somme_ligne += case_valide;
+                    valeurs_lignes_valides.add(case_valide);
                 }
             }
-            if (!resultat_par_ligne.isEmpty()) {
-                somme_lignes = calculerPoints(resultat_par_ligne);
-                System.out.println("Points obtenus sur la ligne " + i + " : " + somme_lignes);
+            if (!valeurs_lignes_valides.isEmpty()) {
+                somme_ligne = calculerPoints(valeurs_lignes_valides);
+                resultat_par_ligne.add(somme_ligne);
+                System.out.println("Points obtenus sur la ligne " + i + " : " + somme_ligne);
             }
         }
         System.out.println();
@@ -47,18 +53,19 @@ public class Partie {
     private void afficherResultatsColonnes() {
         int taille = plateau.getTerrain().length;
         for (int j = 0; j < taille; j++) {
-            int somme_colonnes = 0;
-            ArrayList<Integer> resultat_par_colonne = new ArrayList<>();
+            int somme_colonne = 0;
+            ArrayList<Integer> valeurs_colonnes_valides = new ArrayList<>();
             for (int i = 0; i < taille; i++) {
                 if (plateau.getTerrain()[i][j] != null) {
                     int case_valide = plateau.getTerrain()[i][j].getValeur();
-                    somme_colonnes += case_valide;
-                    resultat_par_colonne.add(case_valide);
+                    somme_colonne += case_valide;
+                    valeurs_colonnes_valides.add(case_valide);
                 }
             }
-            if (!resultat_par_colonne.isEmpty()) {
-                somme_colonnes = calculerPoints(resultat_par_colonne);
-                System.out.println("Points obtenus sur la colonne " + j + " : " + somme_colonnes);
+            if (!valeurs_colonnes_valides.isEmpty()) {
+                somme_colonne = calculerPoints(valeurs_colonnes_valides);
+                resultat_par_colonne.add(somme_colonne);
+                System.out.println("Points obtenus sur la colonne " + j + " : " + somme_colonne);
             }
         }
         System.out.println();
@@ -75,34 +82,68 @@ public class Partie {
             occurences[valeur]++;
         }
 
-        // Règle 4: Quatre exemplaires sur une ligne ou colonne donnent 0 points
+        // Rï¿½gle 4: Quatre exemplaires sur une ligne ou colonne donnent 0 points
         if (occurences[3] == 4 || occurences[2] == 4 || occurences[1] == 4 || occurences[0] == 4) {
             return 0;
         }
 
-        // Règle 3: Trois exemplaires d'une carte sur une ligne ou colonne donnent 100 points
+        // Rï¿½gle 3: Trois exemplaires d'une carte sur une ligne ou colonne donnent 100 points
         for (int i = 1; i <= 3; i++) {
             if (occurences[i] == 3) {
                 points += 100;
-                // Marquer les occurrences utilisées pour éviter leur réutilisation
+                // Marquer les occurrences utilisï¿½es pour ï¿½viter leur rï¿½utilisation
                 occurences[i] = 0;
             }
         }
 
-        // Règle 2: Deux exemplaires d'une carte dans une ligne (ou une colonne) comptent comme 10 pour la carte en doublon
+        // Rï¿½gle 2: Deux exemplaires d'une carte dans une ligne (ou une colonne) comptent comme 10 pour la carte en doublon
         for (int i = 1; i <= 3; i++) {
             if (occurences[i] == 2) {
                 points += 10 * i;
-                // Marquer les occurrences utilisées pour éviter leur réutilisation
+                // Marquer les occurrences utilisï¿½es pour ï¿½viter leur rï¿½utilisation
                 occurences[i] = 0;
             }
         }
 
-        // Règle 1: On effectue une somme normale le cas échéant
+        // Rï¿½gle 1: On effectue une somme normale le cas ï¿½chï¿½ant
         for (int i = 1; i <= 3; i++) {
             points += occurences[i] * i;
         }
 
         return points;
+    }
+    
+    // Fonction pour dï¿½terminer le vainqueur en fonction des points fait sur chaque ligne et chaque colonne
+    public void comparerResultats() {
+    	/*for(int i = 0; i < 4; i++)
+    	{
+    		System.out.println("resultat_par_ligne: " + i + " " + resultat_par_ligne.get(i));
+    	}*/
+        // Trier les listes dans l'ordre croissant
+        Collections.sort(resultat_par_ligne);
+        Collections.sort(resultat_par_colonne);
+
+        // Comparer les ï¿½lï¿½ments en commenï¿½ant par les plus petits
+        for (int i = 0; i < Math.min(resultat_par_ligne.size(), resultat_par_colonne.size()); i++) {
+            int resultatLigne = resultat_par_ligne.get(i);
+            int resultatColonne = resultat_par_colonne.get(i);
+
+            if (resultatLigne < resultatColonne) 
+            {
+            	this.vainqueur = liste_joueurs.get(0);
+            	System.out.println("Vainqueur: " + vainqueur.getNom());
+                return;
+            }
+            else if (resultatLigne > resultatColonne) 
+            {
+            	this.vainqueur = liste_joueurs.get(1);
+            	System.out.println("Vainqueur: " + vainqueur.getNom());
+                return;
+            }
+            // S'il y a ï¿½galitï¿½, continuer avec les ï¿½lï¿½ments suivants
+        }
+
+        // Si toutes les valeurs comparï¿½es sont ï¿½gales, alors les listes sont ï¿½gales
+        System.out.println("Les deux listes ont les mï¿½mes ï¿½lï¿½ments dans le mï¿½me ordre.");
     }
 }
