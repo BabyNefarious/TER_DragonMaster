@@ -2,12 +2,16 @@ package ter_DragonMaster;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 // Cette classe permet de calculer et stocker le résultat d'une partie
 public class Partie {
     // Attributs
     private ArrayList<Joueur> liste_joueurs;
     private PlateauDeJeu plateau;
+    private Joueur vainqueur;
+    private ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
+    private ArrayList<Integer> resultat_par_colonne = new ArrayList<>();
 
     public Partie(ArrayList<Joueur> liste_joueurs, PlateauDeJeu plateau) {
         this.liste_joueurs = liste_joueurs;
@@ -22,23 +26,25 @@ public class Partie {
     public void afficherResultats() {
         afficherResultatsLignes();
         afficherResultatsColonnes();
+        comparerResultats();
     }
 
     private void afficherResultatsLignes() {
         int taille = plateau.getTerrain().length;
         for (int i = 0; i < taille; i++) {
-            int somme_lignes = 0;
-            ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
+            int somme_ligne = 0;
+            ArrayList<Integer> valeurs_lignes_valides = new ArrayList<>();
             for (int j = 0; j < plateau.getTerrain()[i].length; j++) {
                 if (plateau.getTerrain()[i][j] != null) {
                     int case_valide = plateau.getTerrain()[i][j].getValeur();
-                    somme_lignes += case_valide;
-                    resultat_par_ligne.add(case_valide);
+                    somme_ligne += case_valide;
+                    valeurs_lignes_valides.add(case_valide);
                 }
             }
-            if (!resultat_par_ligne.isEmpty()) {
-                somme_lignes = calculerPoints(resultat_par_ligne);
-                System.out.println("Points obtenus sur la ligne " + i + " : " + somme_lignes);
+            if (!valeurs_lignes_valides.isEmpty()) {
+                somme_ligne = calculerPoints(valeurs_lignes_valides);
+                resultat_par_ligne.add(somme_ligne);
+                System.out.println("Points obtenus sur la ligne " + i + " : " + somme_ligne);
             }
         }
         System.out.println();
@@ -47,18 +53,19 @@ public class Partie {
     private void afficherResultatsColonnes() {
         int taille = plateau.getTerrain().length;
         for (int j = 0; j < taille; j++) {
-            int somme_colonnes = 0;
-            ArrayList<Integer> resultat_par_colonne = new ArrayList<>();
+            int somme_colonne = 0;
+            ArrayList<Integer> valeurs_colonnes_valides = new ArrayList<>();
             for (int i = 0; i < taille; i++) {
                 if (plateau.getTerrain()[i][j] != null) {
                     int case_valide = plateau.getTerrain()[i][j].getValeur();
-                    somme_colonnes += case_valide;
-                    resultat_par_colonne.add(case_valide);
+                    somme_colonne += case_valide;
+                    valeurs_colonnes_valides.add(case_valide);
                 }
             }
-            if (!resultat_par_colonne.isEmpty()) {
-                somme_colonnes = calculerPoints(resultat_par_colonne);
-                System.out.println("Points obtenus sur la colonne " + j + " : " + somme_colonnes);
+            if (!valeurs_colonnes_valides.isEmpty()) {
+                somme_colonne = calculerPoints(valeurs_colonnes_valides);
+                resultat_par_colonne.add(somme_colonne);
+                System.out.println("Points obtenus sur la colonne " + j + " : " + somme_colonne);
             }
         }
         System.out.println();
@@ -104,5 +111,39 @@ public class Partie {
         }
 
         return points;
+    }
+    
+    // Fonction pour déterminer le vainqueur en fonction des points fait sur chaque ligne et chaque colonne
+    public void comparerResultats() {
+    	/*for(int i = 0; i < 4; i++)
+    	{
+    		System.out.println("resultat_par_ligne: " + i + " " + resultat_par_ligne.get(i));
+    	}*/
+        // Trier les listes dans l'ordre croissant
+        Collections.sort(resultat_par_ligne);
+        Collections.sort(resultat_par_colonne);
+
+        // Comparer les éléments en commençant par les plus petits
+        for (int i = 0; i < Math.min(resultat_par_ligne.size(), resultat_par_colonne.size()); i++) {
+            int resultatLigne = resultat_par_ligne.get(i);
+            int resultatColonne = resultat_par_colonne.get(i);
+
+            if (resultatLigne < resultatColonne) 
+            {
+            	this.vainqueur = liste_joueurs.get(0);
+            	System.out.println("Vainqueur: " + vainqueur.getNom());
+                return;
+            }
+            else if (resultatLigne > resultatColonne) 
+            {
+            	this.vainqueur = liste_joueurs.get(1);
+            	System.out.println("Vainqueur: " + vainqueur.getNom());
+                return;
+            }
+            // S'il y a égalité, continuer avec les éléments suivants
+        }
+
+        // Si toutes les valeurs comparées sont égales, alors les listes sont égales
+        System.out.println("Les deux listes ont les mêmes éléments dans le même ordre.");
     }
 }

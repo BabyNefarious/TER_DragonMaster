@@ -36,6 +36,7 @@ public class ProgrammePrincipal {
         		
         		// Quelle que soit la première carte sélectionnée par la stratégie du joueur0,
         		// elle est toujours jouée au centre du plateau
+        		// C'est toujours le joueur0 (007) qui commence
         		if(i == 0)
         		{
         			plateau.placerPremiereCarte(carte_a_jouer);
