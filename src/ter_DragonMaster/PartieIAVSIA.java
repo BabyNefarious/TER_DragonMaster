@@ -5,18 +5,31 @@ import java.util.Arrays;
 import java.util.Collections;
 
 // Cette classe permet de calculer et stocker le r�sultat d'une partie
-public class Partie {
+public class PartieIAVSIA {
     // Attributs
     private ArrayList<Joueur> liste_joueurs;
     private PlateauDeJeu plateau;
     private Joueur vainqueur;
+    private Strategie strat_joueur0;
+    private Strategie strat_joueur1;
     private ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
     private ArrayList<Integer> resultat_par_colonne = new ArrayList<>();
 
-    public Partie(ArrayList<Joueur> liste_joueurs, PlateauDeJeu plateau) {
-        this.liste_joueurs = liste_joueurs;
+    public PartieIAVSIA(Strategie strat_joueur0, Strategie strat_joueur1, boolean distribution_aleatoire) {
+    	// Cr�ation d'un plateau de jeu de taille 7x7
+        PlateauDeJeu plateau = new PlateauDeJeu(7);
         this.plateau = plateau;
-        afficherResultats();
+        // Cr�ation des 2 joueurs
+        Joueur joueur0 = new Joueur("007");
+        Joueur joueur1 = new Joueur("Betise1");
+        this.liste_joueurs = new ArrayList<Joueur>();
+        this.liste_joueurs.add(joueur0);
+        this.liste_joueurs.add(joueur1);
+        new Distribution(this.liste_joueurs, 16, distribution_aleatoire);
+        this.strat_joueur0 = strat_joueur0;
+        this.strat_joueur1 = strat_joueur1;
+        this.strat_joueur0.initialiseStrategie(this.plateau, (ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur());
+        this.strat_joueur1.initialiseStrategie(this.plateau, (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur());
     }
 
     // Fonction pour d�terminer la zone du terrain sur laquelle on calcule les points
@@ -146,4 +159,49 @@ public class Partie {
         // Si toutes les valeurs compar�es sont �gales, alors les listes sont �gales
         System.out.println("Les deux listes ont les m�mes �l�ments dans le m�me ordre.");
     }
+    
+    public void jouerPartie() {
+    	
+    	for(int i = 0; i < 16; i++)
+        {
+        	plateau.afficherLesJeuxDesJoueurs((ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur(), (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur());
+            plateau.afficherPlateau();
+            System.out.println("tour " + (i+1));
+        	if(i%2 == 0)
+        	{
+        		System.out.println("au joueur 0 de jouer");
+        		Carte carte_a_jouer = liste_joueurs.get(0).getJeu_du_joueur().get(0);
+        		// Quelle que soit la premi�re carte s�lectionn�e par la strat�gie du joueur0,
+        		// elle est toujours jou�e au centre du plateau
+        		if(i == 0)
+        		{
+        			plateau.placerPremiereCarte(carte_a_jouer);
+        			liste_joueurs.get(0).supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
+        		}
+        		else
+        		{
+	        		this.strat_joueur0.jouerCarteSurPremierePositionValide(carte_a_jouer);
+	        		liste_joueurs.get(0).supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
+        		}
+        	}
+        	else
+        	{
+        		Carte carte_a_jouer = liste_joueurs.get(1).getJeu_du_joueur().get(0);
+        		System.out.println("au joueur 1 de jouer");
+        		this.strat_joueur1.jouerCarteSurPremierePositionValide(carte_a_jouer);
+        		liste_joueurs.get(1).supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
+        	}
+        	
+        }
+
+    	// Affichage du plateau de jeu
+        plateau.afficherPlateau();
+        this.afficherResultats();
+    	
+    }
+    
+    public String nomDuVainqueur() {
+    	return this.vainqueur.getNom();
+    }
+    
 }

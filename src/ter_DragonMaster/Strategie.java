@@ -2,32 +2,10 @@ package ter_DragonMaster;
 
 import java.util.ArrayList;
 
-// Cette classe sert à implémenter les stratégies qui seront utilisées par les joueurs
-public class Strategie {
-	// Attributs
-	private ArrayList<Carte> jeu_du_joueur = new ArrayList<Carte>();
-	private PlateauDeJeu plateau;
-	private String nom_de_la_strategie;
-
- // Constructeur prenant le plateau de jeu en paramètre
- public Strategie(PlateauDeJeu plateau, ArrayList<Carte> jeu_du_joueur) {
-     this.plateau = plateau;
-     this.jeu_du_joueur = jeu_du_joueur;
- }
-
- // Fonction pour jouer une carte sur toutes les positions jusqu'à ce qu'elle trouve un emplacement valide
- public boolean jouerCarteSurPremierePositionValide(Carte carte) {
-     for (int i = 0; i < plateau.getTaille(); i++) {
-         for (int j = 0; j < plateau.getTaille(); j++) {
-             if ( (plateau.caseOccupee(i, j) == false) && (plateau.caseAdjacenteOccupee(i, j) == true) && 
-            		 (!plateau.estColonneInterdite(j) ) && (!plateau.estLigneInterdite(i)) ) 
-             {
-                 plateau.placerCarte(carte, i, j);
-                 return true;
-             }
-         }
-     }
-     return false; // Aucun emplacement valide trouvé
- }
+//Cette classe sert ï¿½ implï¿½menter les stratï¿½gies qui seront utilisï¿½es par les joueurs
+public abstract class Strategie {
+	
+	public abstract void initialiseStrategie(PlateauDeJeu plateau, ArrayList<Carte> jeu_du_joueur);
+	public abstract boolean jouerCarteSurPremierePositionValide(Carte carte);
+	
 }
-
