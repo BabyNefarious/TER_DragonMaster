@@ -1,4 +1,4 @@
-La première colonne est le numéro du joueur et la deuxième et la valeur de la carte (Attention, il doit y avoir 4 cartes de chaque type en tout).
+La première colonne indique si la carte appartient au joueur 0 ou 1 et la deuxième et la valeur de la carte (Attention, il ne peut y avoir que 5 cartes de chaque valeur au maximum, et il faut 8 cartes par joueur).
 0:0
 0:0
 0:1

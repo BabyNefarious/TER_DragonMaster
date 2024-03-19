@@ -4,23 +4,24 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-public class DeuxiemeStrategie extends Strategie {
-    private ArrayList<Carte> jeu_du_joueur;
+public class DeuxiemeStrategiePlus extends Strategie {
     private PlateauDeJeu plateau;
-    private boolean[] colonnesOccupees; // Tableau pour mémoriser les colonnes occupées
-
-    public DeuxiemeStrategie() {
+    private Joueur joueur;
+    private boolean[] colonnesOccupees;
+    
+    public DeuxiemeStrategiePlus() {
         // Constructeur (si nécessaire)
     }
 
-    public void initialiseStrategie(PlateauDeJeu plateau, ArrayList<Carte> jeu_du_joueur) {
+    public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
         this.plateau = plateau;
-        this.jeu_du_joueur = jeu_du_joueur;
+        this.joueur = joueur;
         this.colonnesOccupees = new boolean[plateau.getTaille()]; // Initialisation du tableau
     }
 
-    public boolean jouerCarteSurPremierePositionValide(Carte carte) {
+    public void jouerCarte() {
         // Trie les cartes par valeur décroissante
+    	ArrayList<Carte> jeu_du_joueur = (ArrayList<Carte>) this.joueur.getJeu_du_joueur();
         Collections.sort(jeu_du_joueur, Comparator.comparingInt(Carte::getValeur).reversed());
 
         // Cherche une paire de cartes
@@ -32,10 +33,10 @@ public class DeuxiemeStrategie extends Strategie {
                         for (int col = 0; col < plateau.getTaille(); col++) {
                             if (!plateau.estLigneInterdite(ligne) && plateau.caseAdjacenteOccupee(ligne, col) &&
                                 !plateau.caseOccupee(ligne, col) && !colonnesOccupees[col]) {
-                                plateau.placerCarte(jeu_du_joueur.get(i), ligne, col);
-                                plateau.placerCarte(jeu_du_joueur.get(j), ligne, col);
+                                plateau.placerCarte(joueur, jeu_du_joueur.get(i), ligne, col);
+                                plateau.placerCarte(joueur, jeu_du_joueur.get(j), ligne, col);
                                 colonnesOccupees[col] = true; // Marque la colonne comme occupée
-                                return true;
+                                return;
                             }
                         }
                     }
@@ -50,16 +51,14 @@ public class DeuxiemeStrategie extends Strategie {
                     for (int ligne = 0; ligne < plateau.getTaille(); ligne++) {
                         if (!plateau.estLigneInterdite(ligne) && plateau.caseAdjacenteOccupee(ligne, col) &&
                             !plateau.caseOccupee(ligne, col)) {
-                            plateau.placerCarte(jeu_du_joueur.get(i), ligne, col);
+                            plateau.placerCarte(joueur, jeu_du_joueur.get(i), ligne, col);
                             colonnesOccupees[col] = true; // Marque la colonne comme occupée
-                            return true;
+                            return;
                         }
                     }
                 }
             }
         }
-
-        return false; // Aucun emplacement valide trouvé
     }
 }
 

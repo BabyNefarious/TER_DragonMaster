@@ -63,12 +63,13 @@ public class PlateauDeJeu {
 	}
 
 	// La premi�re carte est toujours plac�e au centre du terrain
-    public void placerPremiereCarte(Carte carte) {
+    public void placerPremiereCarte(Joueur joueur, Carte carte) {
         terrain[this.centre][this.centre] = carte;
+        joueur.supprimerCarteDuJeuDuJoueur(carte.getNom());
     }
     
     // M�thode pour placer une carte sur le terrain
-    public boolean placerCarte(Carte carte, int ligne, int colonne) {
+    public boolean placerCarte(Joueur joueur, Carte carte, int ligne, int colonne) {
         if (ligne >= 0 && ligne < terrain.length && colonne >= 0 && colonne < terrain[0].length) 
         {
         	if(caseOccupee(ligne, colonne))
@@ -93,6 +94,7 @@ public class PlateauDeJeu {
         			mettreAJourColonnesInterdites(colonne);
         			mettreAJourLignesInterdites(ligne);
         		}
+        		joueur.supprimerCarteDuJeuDuJoueur(carte.getNom());
         		return true;
         		
         	}

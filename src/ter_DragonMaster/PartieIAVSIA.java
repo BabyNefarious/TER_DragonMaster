@@ -15,21 +15,21 @@ public class PartieIAVSIA {
     private ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
     private ArrayList<Integer> resultat_par_colonne = new ArrayList<>();
 
-    public PartieIAVSIA(Strategie strat_joueur0, Strategie strat_joueur1, boolean distribution_aleatoire) {
+    public PartieIAVSIA(Strategie strat_joueur0, Strategie strat_joueur1, boolean distribution_aleatoire, int nb_cartes_par_valeur) {
     	// Cr�ation d'un plateau de jeu de taille 7x7
         PlateauDeJeu plateau = new PlateauDeJeu(7);
         this.plateau = plateau;
         // Cr�ation des 2 joueurs
-        Joueur joueur0 = new Joueur("007");
-        Joueur joueur1 = new Joueur("Betise1");
+        Joueur joueur0 = new Joueur("Joueur_0");
+        Joueur joueur1 = new Joueur("Joueur_1");
         this.liste_joueurs = new ArrayList<Joueur>();
         this.liste_joueurs.add(joueur0);
         this.liste_joueurs.add(joueur1);
-        new Distribution(this.liste_joueurs, 16, distribution_aleatoire);
+        new Distribution(this.liste_joueurs, nb_cartes_par_valeur*4, distribution_aleatoire);
         this.strat_joueur0 = strat_joueur0;
         this.strat_joueur1 = strat_joueur1;
-        this.strat_joueur0.initialiseStrategie(this.plateau, (ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur());
-        this.strat_joueur1.initialiseStrategie(this.plateau, (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur());
+        this.strat_joueur0.initialiseStrategie(this.plateau, liste_joueurs.get(0));
+        this.strat_joueur1.initialiseStrategie(this.plateau, liste_joueurs.get(1));
     }
 
     // Fonction pour d�terminer la zone du terrain sur laquelle on calcule les points
@@ -57,7 +57,7 @@ public class PartieIAVSIA {
             if (!valeurs_lignes_valides.isEmpty()) {
                 somme_ligne = calculerPoints(valeurs_lignes_valides);
                 resultat_par_ligne.add(somme_ligne);
-                System.out.println("Points obtenus sur la ligne " + i + " : " + somme_ligne);
+                System.out.println("Points obtenus sur la ligne " + (i+1) + " : " + somme_ligne);
             }
         }
         System.out.println();
@@ -78,7 +78,7 @@ public class PartieIAVSIA {
             if (!valeurs_colonnes_valides.isEmpty()) {
                 somme_colonne = calculerPoints(valeurs_colonnes_valides);
                 resultat_par_colonne.add(somme_colonne);
-                System.out.println("Points obtenus sur la colonne " + j + " : " + somme_colonne);
+                System.out.println("Points obtenus sur la colonne " + (j+1) + " : " + somme_colonne);
             }
         }
         System.out.println();
@@ -93,11 +93,6 @@ public class PartieIAVSIA {
         // Calcul des occurrences de chaque carte
         for (int valeur : valeurs) {
             occurences[valeur]++;
-        }
-
-        // R�gle 4: Quatre exemplaires sur une ligne ou colonne donnent 0 points
-        if (occurences[3] == 4 || occurences[2] == 4 || occurences[1] == 4 || occurences[0] == 4) {
-            return 0;
         }
 
         // R�gle 3: Trois exemplaires d'une carte sur une ligne ou colonne donnent 100 points
@@ -157,6 +152,7 @@ public class PartieIAVSIA {
         }
 
         // Si toutes les valeurs compar�es sont �gales, alors les listes sont �gales
+        this.vainqueur = new Joueur("Egalite");
         System.out.println("Les deux listes ont les m�mes �l�ments dans le m�me ordre.");
     }
     
@@ -175,21 +171,17 @@ public class PartieIAVSIA {
         		// elle est toujours jou�e au centre du plateau
         		if(i == 0)
         		{
-        			plateau.placerPremiereCarte(carte_a_jouer);
-        			liste_joueurs.get(0).supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
+        			plateau.placerPremiereCarte(liste_joueurs.get(0), carte_a_jouer);
         		}
         		else
         		{
-	        		this.strat_joueur0.jouerCarteSurPremierePositionValide(carte_a_jouer);
-	        		liste_joueurs.get(0).supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
+	        		this.strat_joueur0.jouerCarte();
         		}
         	}
         	else
         	{
-        		Carte carte_a_jouer = liste_joueurs.get(1).getJeu_du_joueur().get(0);
         		System.out.println("au joueur 1 de jouer");
-        		this.strat_joueur1.jouerCarteSurPremierePositionValide(carte_a_jouer);
-        		liste_joueurs.get(1).supprimerCarteDuJeuDuJoueur(carte_a_jouer.getNom());
+        		this.strat_joueur1.jouerCarte();
         	}
         	
         }

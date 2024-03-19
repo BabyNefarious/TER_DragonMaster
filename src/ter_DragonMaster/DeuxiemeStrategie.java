@@ -5,21 +5,22 @@ import java.util.Collections;
 import java.util.Comparator;
 
 public class DeuxiemeStrategie extends Strategie {
-    private ArrayList<Carte> jeu_du_joueur;
     private PlateauDeJeu plateau;
+    private Joueur joueur;
 
     public DeuxiemeStrategie() {
         // Constructeur (si nécessaire)
     }
 
-    public void initialiseStrategie(PlateauDeJeu plateau, ArrayList<Carte> jeu_du_joueur) {
+    public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
         this.plateau = plateau;
-        this.jeu_du_joueur = jeu_du_joueur;
+        this.joueur = joueur;
         // Initialisation spécifique à la deuxième stratégie
     }
 
-    public boolean jouerCarteSurPremierePositionValide(Carte carte) {
+    public void jouerCarte() {
         // Trie les cartes par valeur décroissante
+    	ArrayList<Carte> jeu_du_joueur = (ArrayList<Carte>) joueur.getJeu_du_joueur();
         Collections.sort(jeu_du_joueur, Comparator.comparingInt(Carte::getValeur).reversed());
 
         // Cherche une paire de cartes
@@ -31,9 +32,9 @@ public class DeuxiemeStrategie extends Strategie {
                         for (int col = 0; col < plateau.getTaille(); col++) {
                             if (!plateau.estColonneInterdite(col) && !plateau.estLigneInterdite(ligne) &&
                                 plateau.caseAdjacenteOccupee(ligne, col) && !plateau.caseOccupee(ligne, col)) {
-                                plateau.placerCarte(jeu_du_joueur.get(i), ligne, col);
-                                plateau.placerCarte(jeu_du_joueur.get(j), ligne, col);
-                                return true;
+                                plateau.placerCarte(this.joueur, jeu_du_joueur.get(i), ligne, col);
+                                plateau.placerCarte(this.joueur, jeu_du_joueur.get(j), ligne, col);
+                                return;
                             }
                         }
                     }
@@ -46,13 +47,11 @@ public class DeuxiemeStrategie extends Strategie {
             for (int j = 0; j < plateau.getTaille(); j++) {
                 if ((plateau.caseOccupee(i, j) == false) && (plateau.caseAdjacenteOccupee(i, j) == true) &&
                     (!plateau.estColonneInterdite(j)) && (!plateau.estLigneInterdite(i))) {
-                    plateau.placerCarte(carte, i, j);
-                    return true;
+                    plateau.placerCarte(this.joueur, jeu_du_joueur.get(i), i, j);
+                    return;
                 }
             }
         }
-
-        return false; // Aucun emplacement valide trouvé
     }
 }
 

@@ -5,7 +5,7 @@ import java.util.Scanner;
 import java.util.List;
 import java.util.Random;
 
-// Cette classe permet de créer un joueur et de mettre à jour ou consulter les informations le concernant
+// Cette classe permet de crï¿½er un joueur et de mettre ï¿½ jour ou consulter les informations le concernant
 public class Joueur {
 	// Attributs
 	private String nom;
@@ -44,6 +44,10 @@ public class Joueur {
 		this.jeu_du_joueur = jeu_du_joueur;
 	}
 	
+	public void retirerCarte(int i) {
+		this.jeu_du_joueur.remove(i);
+	}
+	
 	public Carte humainJoueUneCarte()
 	{
 		Scanner scanner = new Scanner(System.in);
@@ -52,7 +56,7 @@ public class Joueur {
 		return null;
 	}
 	
-	// Fonction pour afficher les cartes présentes dans la main du joueur
+	// Fonction pour afficher les cartes prï¿½sentes dans la main du joueur
     public void afficherJeuDuJoueur() {
         System.out.println("Cartes du joueur " + nom + ":");
         for (Carte carte : jeu_du_joueur) 
@@ -66,10 +70,10 @@ public class Joueur {
         for (int i = 0; i < jeu_du_joueur.size(); i++) {
             if (jeu_du_joueur.get(i).getNom().equals(nom_carte)) {
                 jeu_du_joueur.remove(i);
-                return; // Sortir de la boucle une fois que la carte est supprimée
+                return; // Sortir de la boucle une fois que la carte est supprimï¿½e
             }
         }
-        System.out.println("la carte " + nom_carte + " n'a pas été retrouvé dans le jeu du joueur");
+        System.out.println("la carte " + nom_carte + " n'a pas ï¿½tï¿½ retrouvï¿½ dans le jeu du joueur");
     }
     
 }
