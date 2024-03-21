@@ -4,11 +4,11 @@ public class ProgrammeTournoi {
 
 	static public void main (String[] args) {
 		
-		Strategie s1 = new PremiereStrategie();
-		Strategie s2 = new PremiereStrategie();
-		int iterations = 100;
+		Strategie s1 = new TroisiemeStrategie();
+		Strategie s2 = new StrategieAleatoire();
+		int iterations = 1000;
 		boolean distribution_aleatoire = true;
-		int nb_cartes_par_valeur = 4;
+		int nb_cartes_par_valeur = 5;
 		new Tournoi(s1, s2, iterations, distribution_aleatoire, nb_cartes_par_valeur);
 		
 	}

@@ -18,6 +18,10 @@ public class PremiereStrategie extends Strategie {
 	 this.joueur = joueur;
  }
  
+ public void jouerPremiereCarte() {
+	 plateau.placerPremiereCarte(this.joueur, this.joueur.getJeu_du_joueur().get(0));
+ }
+ 
  // Fonction pour jouer une carte sur toutes les positions jusqu'� ce qu'elle trouve un emplacement valide
  public void jouerCarte() {
      for (int i = 0; i < plateau.getTaille(); i++) {

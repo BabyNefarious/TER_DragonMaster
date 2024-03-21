@@ -13,6 +13,10 @@ public class DeuxiemeStrategiePlus extends Strategie {
         // Constructeur (si nécessaire)
     }
 
+    public void jouerPremiereCarte() {
+    	plateau.placerPremiereCarte(this.joueur, this.joueur.getJeu_du_joueur().get(0));
+    }
+    
     public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
         this.plateau = plateau;
         this.joueur = joueur;

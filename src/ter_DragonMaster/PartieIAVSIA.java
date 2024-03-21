@@ -96,8 +96,8 @@ public class PartieIAVSIA {
         }
 
         // R�gle 3: Trois exemplaires d'une carte sur une ligne ou colonne donnent 100 points
-        for (int i = 1; i <= 3; i++) {
-            if (occurences[i] == 3) {
+        for (int i = 0; i <= 3; i++) {
+            if (occurences[i] >= 3) {
                 points += 100;
                 // Marquer les occurrences utilis�es pour �viter leur r�utilisation
                 occurences[i] = 0;
@@ -171,7 +171,7 @@ public class PartieIAVSIA {
         		// elle est toujours jou�e au centre du plateau
         		if(i == 0)
         		{
-        			plateau.placerPremiereCarte(liste_joueurs.get(0), carte_a_jouer);
+        			this.strat_joueur0.jouerPremiereCarte();
         		}
         		else
         		{
@@ -194,6 +194,14 @@ public class PartieIAVSIA {
     
     public String nomDuVainqueur() {
     	return this.vainqueur.getNom();
+    }
+    
+    public int valeurPlusFaibleLigne() {
+    	return Collections.min(this.resultat_par_ligne);
+    }
+    
+    public int valeurPlusFaibleColonne() {
+    	return Collections.min(this.resultat_par_colonne);
     }
     
 }

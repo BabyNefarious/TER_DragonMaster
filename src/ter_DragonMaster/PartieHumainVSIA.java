@@ -95,8 +95,8 @@ public class PartieHumainVSIA {
 
 
         // R�gle 3: Trois exemplaires d'une carte sur une ligne ou colonne donnent 100 points
-        for (int i = 1; i <= 3; i++) {
-            if (occurences[i] == 3) {
+        for (int i = 0; i <= 3; i++) {
+            if (occurences[i] >= 3) {
                 points += 100;
                 // Marquer les occurrences utilis�es pour �viter leur r�utilisation
                 occurences[i] = 0;
@@ -236,6 +236,14 @@ public class PartieHumainVSIA {
     
     public String nomDuVainqueur() {
     	return this.vainqueur.getNom();
+    }
+    
+    public int valeurPlusFaibleLigne() {
+    	return Collections.min(this.resultat_par_ligne);
+    }
+    
+    public int valeurPlusFaibleColonne() {
+    	return Collections.min(this.resultat_par_colonne);
     }
     
 }

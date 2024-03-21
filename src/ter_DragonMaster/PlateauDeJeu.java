@@ -155,6 +155,18 @@ public class PlateauDeJeu {
         return colonnes_interdites.contains(colonne);
     }
     
+    // Vérifie qu'on puisse poser une carte sur une case
+    public boolean peutPlacerCarte(int ligne, int colonne) {
+      	return ligne >= 0 
+      			&& ligne < terrain.length 
+      			&& colonne >= 0 
+      			&& colonne < terrain[0].length 
+      			&& !caseOccupee(ligne, colonne) 
+      			&& !estColonneInterdite(colonne) 
+      			&& !estLigneInterdite(ligne) 
+      			&& caseAdjacenteOccupee(ligne, colonne); 
+    }
+    
     // M�thode pour mettre � jour les lignes interdites
     private void mettreAJourLignesInterdites(int ligne) {
         if (!lignes_interdites.contains(ligne)) {
@@ -239,5 +251,101 @@ public class PlateauDeJeu {
         System.out.println();
     }
 
+    //TODO
+    public int calculer_points_ligne(int ligne) {
+    	int resultat = 0;
+    	for (int i = 0; i < this.taille; i++) {
+    		if (this.caseOccupee(ligne, i)) {
+    			resultat += this.terrain[ligne][i].getValeur();
+    		}
+    	}
+    	return resultat;
+    }
+    
+    //TODO
+    public int calculer_points_colonne(int colonne) {
+    	int resultat = 0;
+    	for (int i = 0; i < this.taille; i++) {
+    		if (this.caseOccupee(colonne, i)) {
+    			resultat += this.terrain[i][colonne].getValeur();
+    		}
+    	}
+    	return resultat;
+    }
+    
+    // Retourne le nombre de cartes de même valeur sur une ligne
+    public int cartes_de_meme_valeur_ligne(int valeur, int ligne) {
+    	int resultat = 0;
+    	for (int i = 0; i < PlateauDeJeu.taille; i++) {
+    		if (this.caseOccupee(ligne, i) && this.terrain[ligne][i].getValeur() == valeur) {
+    				resultat += 1;
+    		}
+    	}
+    	return resultat;
+    }
+    
+ // Retourne le nombre de cartes de même valeur sur une colonne
+    public int cartes_de_meme_valeur_colonne(int valeur, int colonne) {
+    	int resultat = 0;
+    	for (int i = 0; i < PlateauDeJeu.taille; i++) {
+    		if (this.caseOccupee(i, colonne) && this.terrain[i][colonne].getValeur() == valeur) {
+    				resultat += 1;
+    		}
+    	}
+    	return resultat;
+    }
+    
+ // Retourne le nombre de cartes de même valeur sur le plateau
+    public int cartes_de_meme_valeur_plateau(int valeur) {
+    	int resultat = 0;
+    	for (int i = 0; i < PlateauDeJeu.taille; i++) {
+    		resultat += this.cartes_de_meme_valeur_ligne(i, valeur);
+    	}
+    	return resultat;
+    }
+    
+ // Retourne le nombre de cartes sur une ligne
+    public int cartes_ligne(int ligne) {
+    	int resultat = 0;
+    	for (int i = 0; i < PlateauDeJeu.taille; i++) {
+    		if (this.caseOccupee(ligne, i)) {
+    				resultat += 1;
+    		}
+    	}
+    	return resultat;
+    }
+    
+ // Retourne le nombre de cartes sur une colonne
+    public int cartes_colonne(int colonne) {
+    	int resultat = 0;
+    	for (int i = 0; i < PlateauDeJeu.taille; i++) {
+    		if (this.caseOccupee(i, colonne)) {
+    			resultat += 1;
+    		}
+    	}
+    	return resultat;
+    }
+    
+ // Retourne le nombre de cartes sur le plateau
+    public int nombre_cartes() {
+    	int resultat = 0;
+    	for (int i = 0; i < PlateauDeJeu.taille; i++) {
+    		resultat += this.cartes_ligne(i);
+    	}
+    	return resultat;
+    }
+    
+    // Retourne le nombre de cases jouables sur le plateau
+    public int cases_jouables() {
+    	int resultat = 0;
+    	for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+    		for (int colonne = 0; colonne < PlateauDeJeu.getTaille(); colonne++) {
+    			if (this.peutPlacerCarte(ligne, colonne)) {
+    				resultat += 1;
+    			}
+    		}
+    	}
+    	return resultat;
+    }
     
 }

@@ -76,4 +76,25 @@ public class Joueur {
         System.out.println("la carte " + nom_carte + " n'a pas �t� retrouv� dans le jeu du joueur");
     }
     
+    // Retourne le nombre de cartes de même valeur dans le jeu
+    public int cartes_de_meme_valeur(int valeur) {
+    	int resultat = 0;
+    	for (int i = 0; i < this.jeu_du_joueur.size(); i++) {
+    		if (this.jeu_du_joueur.get(i).getValeur() == valeur) {
+    			resultat += 1;
+    		}
+    	}
+    	return resultat;
+    }
+    
+    // Retourne une carte ayant la valeur donnée ou null s'il n'y en a pas.
+    public Carte carte_valeur(int valeur) {
+    	for (int i = 0; i < this.jeu_du_joueur.size(); i++) {
+    		if (this.jeu_du_joueur.get(i).getValeur() == valeur) {
+    			return this.jeu_du_joueur.get(i);
+    		}
+    	}
+    	return null;
+    }
+    
 }

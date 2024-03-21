@@ -18,6 +18,10 @@ public class DeuxiemeStrategie extends Strategie {
         // Initialisation spécifique à la deuxième stratégie
     }
 
+    public void jouerPremiereCarte() {
+   	 plateau.placerPremiereCarte(this.joueur, this.joueur.getJeu_du_joueur().get(0));
+    }
+    
     public void jouerCarte() {
         // Trie les cartes par valeur décroissante
     	ArrayList<Carte> jeu_du_joueur = (ArrayList<Carte>) joueur.getJeu_du_joueur();

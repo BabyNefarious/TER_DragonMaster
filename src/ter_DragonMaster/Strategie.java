@@ -10,5 +10,6 @@ public abstract class Strategie {
 	
 	public abstract void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur);
 	public abstract void jouerCarte();
+	public abstract void jouerPremiereCarte();
 	
 }
