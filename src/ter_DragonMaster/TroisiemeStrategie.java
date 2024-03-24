@@ -31,6 +31,40 @@ public class TroisiemeStrategie extends Strategie {
 
 	@Override
 	public void jouerCarte() {
+		// On essaye de placer une carte de valeur 0 ou 1 sur une colonne n'ayant qu'une seule carte de même valeur si on en a déjà 2
+		for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+			if (this.plateau.cartes_colonne(col) == 1 && this.plateau.cartes_de_meme_valeur_colonne(0, col) == 1 && this.joueur.cartes_de_meme_valeur(0) >= 2) {
+				//On essaye de trouver la ligne avec le moins de 0 possibles
+				int ligne_choisie = -1;
+				int min_cartes_0_ligne = 5;
+				for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+					if (this.plateau.peutPlacerCarte(ligne, col) && (this.plateau.cartes_de_meme_valeur_ligne(0, ligne) < min_cartes_0_ligne)) {
+						ligne_choisie = ligne;
+						min_cartes_0_ligne = this.plateau.cartes_de_meme_valeur_ligne(0, ligne);
+					}
+				}
+				// On ne place la carte que si on a bien trouvé une place possible
+				if (ligne_choisie > -1) {
+					this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(0), ligne_choisie, col);
+					return;
+				}
+			} else if (this.plateau.cartes_colonne(col) == 1 && this.plateau.cartes_de_meme_valeur_colonne(1, col) == 1 && this.joueur.cartes_de_meme_valeur(1) >= 2) {
+				//On essaye de trouver la ligne avec le moins de 1 possibles
+				int ligne_choisie = -1;
+				int min_cartes_1_ligne = 5;
+				for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+					if (this.plateau.peutPlacerCarte(ligne, col) && (this.plateau.cartes_de_meme_valeur_ligne(1, ligne) < min_cartes_1_ligne)) {
+						ligne_choisie = ligne;
+						min_cartes_1_ligne = this.plateau.cartes_de_meme_valeur_ligne(1, ligne);
+					}
+				}
+				// On ne place la carte que si on a bien trouvé une place possible
+				if (ligne_choisie > -1) {
+					this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(1), ligne_choisie, col);
+					return;
+				}
+			}
+		}
 		// On essaye de placer une carte de valeur 2 ou 3 sur une colonne en ayant déjà une ou on essaye de placer une carte de valeur 0 ou 1 sur une colonne en ayant déjà deux
 		for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
 			if (this.plateau.cartes_colonne(col) < 4 && this.plateau.cartes_de_meme_valeur_colonne(2, col) == 1 && this.plateau.cartes_de_meme_valeur_colonne(3, col) <= 1 && this.joueur.cartes_de_meme_valeur(2) >= 1) {

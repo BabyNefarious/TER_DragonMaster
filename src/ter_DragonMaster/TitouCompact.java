@@ -1,3 +1,5 @@
+package ter_DragonMaster;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -28,7 +30,7 @@ public class TitouCompact extends Strategie {
 
                     // Cherche une carte avec la même valeur dans la colonne
                     for (Carte carte : joueur.getJeu_du_joueur()) {
-                        if (plateau.cartePresenteDansColonne(carte, j)) {
+                        if (plateau.cartes_de_meme_valeur_colonne(carte.getValeur(), j) >= 1) {
                             plateau.placerCarte(this.joueur, carte, i, j);
                             return;
                         }

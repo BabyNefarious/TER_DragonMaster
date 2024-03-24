@@ -1,5 +1,8 @@
+package ter_DragonMaster;
+
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Random;
 
 public class TitouanDecroissant extends Strategie {
 
@@ -21,6 +24,7 @@ public class TitouanDecroissant extends Strategie {
 
     @Override
     public void jouerCarte() {
+    	Random rand = new Random();
         ArrayList<Carte> jeu_du_joueur = (ArrayList<Carte>) this.joueur.getJeu_du_joueur();
         int cases_libres = 0;
         for (int i = 0; i < plateau.getTaille(); i++) {

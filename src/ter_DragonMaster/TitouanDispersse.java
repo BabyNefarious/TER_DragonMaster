@@ -1,3 +1,5 @@
+package ter_DragonMaster;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -28,7 +30,7 @@ public class TitouanDispersse extends Strategie {
 
                     // Cherche une carte avec une valeur différente de celles déjà présentes sur la ligne
                     for (Carte carte : joueur.getJeu_du_joueur()) {
-                        if (!plateau.valeurPresenteDansLigne(carte, i)) {
+                        if (plateau.cartes_de_meme_valeur_ligne(carte.getValeur(), j) == 0) {
                             plateau.placerCarte(joueur, carte, i, j);
                             return;
                         }
@@ -36,7 +38,7 @@ public class TitouanDispersse extends Strategie {
 
                     // Si aucune carte avec une valeur différente n'est trouvée, joue une carte avec la même valeur
                     for (Carte carte : joueur.getJeu_du_joueur()) {
-                        if (plateau.cartePresenteDansColonne(carte, j)) {
+                        if (plateau.cartes_de_meme_valeur_ligne(carte.getValeur(), j) >= 1) {
                             plateau.placerCarte(joueur, carte, i, j);
                             return;
                         }
