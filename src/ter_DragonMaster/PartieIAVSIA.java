@@ -36,13 +36,13 @@ public class PartieIAVSIA {
     // car le terrain est un carr� de 7 par 7 mais que l'on joue que sur une portion 4*4
     
     // Fonction pour calculer les points de chaque ligne du terrain
-    public void afficherResultats() {
-        afficherResultatsLignes();
-        afficherResultatsColonnes();
-        comparerResultats();
+    public void afficherResultats(boolean afficherResultats) {
+        afficherResultatsLignes(afficherResultats);
+        afficherResultatsColonnes(afficherResultats);
+        comparerResultats(afficherResultats);
     }
 
-    private void afficherResultatsLignes() {
+    private void afficherResultatsLignes(boolean afficherResultats) {
         int taille = plateau.getTerrain().length;
         for (int i = 0; i < taille; i++) {
             int somme_ligne = 0;
@@ -57,13 +57,17 @@ public class PartieIAVSIA {
             if (!valeurs_lignes_valides.isEmpty()) {
                 somme_ligne = calculerPoints(valeurs_lignes_valides);
                 resultat_par_ligne.add(somme_ligne);
-                System.out.println("Points obtenus sur la ligne " + (i+1) + " : " + somme_ligne);
+                if (afficherResultats) {
+                	System.out.println("Points obtenus sur la ligne " + (i+1) + " : " + somme_ligne);
+                }
             }
         }
-        System.out.println();
+        if (afficherResultats) {
+        	System.out.println();
+        }
     }
 
-    private void afficherResultatsColonnes() {
+    private void afficherResultatsColonnes(boolean afficherResultats) {
         int taille = plateau.getTerrain().length;
         for (int j = 0; j < taille; j++) {
             int somme_colonne = 0;
@@ -78,10 +82,14 @@ public class PartieIAVSIA {
             if (!valeurs_colonnes_valides.isEmpty()) {
                 somme_colonne = calculerPoints(valeurs_colonnes_valides);
                 resultat_par_colonne.add(somme_colonne);
-                System.out.println("Points obtenus sur la colonne " + (j+1) + " : " + somme_colonne);
+                if (afficherResultats) {
+                	System.out.println("Points obtenus sur la colonne " + (j+1) + " : " + somme_colonne);
+                }
             }
         }
-        System.out.println();
+        if (afficherResultats) {
+        	System.out.println();
+        }
     }
 
 
@@ -122,7 +130,7 @@ public class PartieIAVSIA {
     }
     
     // Fonction pour d�terminer le vainqueur en fonction des points fait sur chaque ligne et chaque colonne
-    public void comparerResultats() {
+    public void comparerResultats(boolean afficherResultats) {
     	/*for(int i = 0; i < 4; i++)
     	{
     		System.out.println("resultat_par_ligne: " + i + " " + resultat_par_ligne.get(i));
@@ -139,13 +147,17 @@ public class PartieIAVSIA {
             if (resultatLigne < resultatColonne) 
             {
             	this.vainqueur = liste_joueurs.get(0);
-            	System.out.println("Vainqueur: " + vainqueur.getNom());
+            	if (afficherResultats) {
+            		System.out.println("Vainqueur: " + vainqueur.getNom());
+            	}
                 return;
             }
             else if (resultatLigne > resultatColonne) 
             {
             	this.vainqueur = liste_joueurs.get(1);
-            	System.out.println("Vainqueur: " + vainqueur.getNom());
+            	if (afficherResultats) {
+            		System.out.println("Vainqueur: " + vainqueur.getNom());
+            	}
                 return;
             }
             // S'il y a �galit�, continuer avec les �l�ments suivants
@@ -153,19 +165,25 @@ public class PartieIAVSIA {
 
         // Si toutes les valeurs compar�es sont �gales, alors les listes sont �gales
         this.vainqueur = new Joueur("Egalite");
-        System.out.println("Les deux listes ont les m�mes �l�ments dans le m�me ordre.");
+        if (afficherResultats) {
+        	System.out.println("Les deux listes ont les m�mes �l�ments dans le m�me ordre.");
+        }
     }
     
-    public void jouerPartie() {
+    public void jouerPartie(boolean afficherResultats) {
     	
     	for(int i = 0; i < 16; i++)
         {
-        	plateau.afficherLesJeuxDesJoueurs((ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur(), (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur());
-            plateau.afficherPlateau();
-            System.out.println("tour " + (i+1));
+    		if (afficherResultats) {
+    			plateau.afficherLesJeuxDesJoueurs((ArrayList<Carte>) liste_joueurs.get(0).getJeu_du_joueur(), (ArrayList<Carte>) liste_joueurs.get(1).getJeu_du_joueur());
+                plateau.afficherPlateau();
+                System.out.println("tour " + (i+1));
+    		}
         	if(i%2 == 0)
         	{
-        		System.out.println("au joueur 0 de jouer");
+        		if (afficherResultats) {
+        			System.out.println("au joueur 0 de jouer");
+        		}
         		Carte carte_a_jouer = liste_joueurs.get(0).getJeu_du_joueur().get(0);
         		// Quelle que soit la premi�re carte s�lectionn�e par la strat�gie du joueur0,
         		// elle est toujours jou�e au centre du plateau
@@ -180,15 +198,19 @@ public class PartieIAVSIA {
         	}
         	else
         	{
-        		System.out.println("au joueur 1 de jouer");
+        		if (afficherResultats) {
+        			System.out.println("au joueur 1 de jouer");
+        		}
         		this.strat_joueur1.jouerCarte();
         	}
         	
         }
 
     	// Affichage du plateau de jeu
-        plateau.afficherPlateau();
-        this.afficherResultats();
+    	if (afficherResultats) {
+    		plateau.afficherPlateau();
+    	}
+        this.afficherResultats(afficherResultats);
     	
     }
     

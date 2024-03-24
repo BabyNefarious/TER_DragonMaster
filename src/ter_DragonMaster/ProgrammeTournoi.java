@@ -9,7 +9,9 @@ public class ProgrammeTournoi {
 		int iterations = 1000;
 		boolean distribution_aleatoire = true;
 		int nb_cartes_par_valeur = 5;
-		new Tournoi(s1, s2, iterations, distribution_aleatoire, nb_cartes_par_valeur);
+		boolean afficherResultats = false;
+		new Tournoi(s1, s2, iterations, distribution_aleatoire, nb_cartes_par_valeur, afficherResultats);
+		System.out.println("Le programme a terminé.");
 		
 	}
 	
