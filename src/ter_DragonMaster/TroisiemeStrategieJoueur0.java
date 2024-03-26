@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.Random;
 
 //Cette stratégie essaie de mettre toutes les colonnes à une valeur supérieure à 20 (Cette stratégie ne marche que pour le joueur 0)
-public class TroisiemeStrategie extends Strategie {
+public class TroisiemeStrategieJoueur0 extends Strategie {
 	
     private PlateauDeJeu plateau;
     private Joueur joueur;
