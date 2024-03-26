@@ -68,7 +68,7 @@ public class ProgrammePrincipal {
         	PremiereStrategie super_bonne_strat_0 = new PremiereStrategie();
         	PremiereStrategie super_bonne_strat_1 = new PremiereStrategie();
         	PartieIAVSIA partieIA = new PartieIAVSIA(super_bonne_strat_0, super_bonne_strat_1, distribution_aleatoire, 4);
-        	partieIA.jouerPartie();
+        	partieIA.jouerPartie(true);
         } else {
         	PremiereStrategie super_bonne_strat_1 = new PremiereStrategie();
         	PartieHumainVSIA partieHumain = new PartieHumainVSIA(super_bonne_strat_1, distribution_aleatoire);
