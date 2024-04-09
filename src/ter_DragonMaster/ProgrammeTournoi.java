@@ -4,8 +4,8 @@ public class ProgrammeTournoi {
 
 	static public void main (String[] args) {
 		
-		Strategie s1 = new DeuxiemeStrategie();
-		Strategie s2 = new StrategieAleatoire();
+		Strategie s1 = new TitouCompact();
+		Strategie s2 = new TitouCompact();
 		int iterations = 1000;
 		boolean distribution_aleatoire = true;
 		int nb_cartes_par_valeur = 5;
