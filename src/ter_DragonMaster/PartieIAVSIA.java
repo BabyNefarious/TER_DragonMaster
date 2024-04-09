@@ -3,6 +3,7 @@ package ter_DragonMaster;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 // Cette classe permet de calculer et stocker le r�sultat d'une partie
 public class PartieIAVSIA {
@@ -225,5 +226,12 @@ public class PartieIAVSIA {
     public int valeurPlusFaibleColonne() {
     	return Collections.min(this.resultat_par_colonne);
     }
-    
+
+    public List<Carte> getMainVainqueur() {
+        if (vainqueur != null) {
+            return vainqueur.getJeu_du_joueur();
+        } else {
+            return null; // Ajustez en fonction de votre logique en cas d'égalité ou de situation où le vainqueur n'est pas encore déterminé
+        }
+    }
 }
