@@ -78,7 +78,7 @@ public class Distribution implements InterfaceDistribution
 	
 	@Override
 	public void distribuer() {
-		for(int i = 0; i < nombre_de_cartes; i++)
+		for(int i = 0; i < 16; i++)
 		{
 			// On distribue une carte sur 2 � chaque joueur
 			// Le jeu doit avoir �t� m�lang� sinon il n'y a pas de "random"

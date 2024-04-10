@@ -348,4 +348,30 @@ public class PlateauDeJeu {
     	return resultat;
     }
     
+    //Retourne la ligne avec le moins de cartes de valeurs 'valeur' ayant une place libre sur la colonne 'col'
+    public int ligne_moins_de_cartes(int valeur, int col) {
+    	int ligne_choisie = -1;
+		int min_cartes_ligne = 5;
+		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+			if (this.peutPlacerCarte(ligne, col) && (this.cartes_de_meme_valeur_ligne(valeur, ligne) < min_cartes_ligne)) {
+				ligne_choisie = ligne;
+				min_cartes_ligne = this.cartes_de_meme_valeur_ligne(valeur, ligne);
+			}
+		}
+		return ligne_choisie;
+    }
+    
+  //Retourne la colonne avec le moins de cartes de valeurs 'valeur' ayant une place libre sur la ligne 'ligne'
+    public int colonne_moins_de_cartes(int valeur, int ligne) {
+    	int colonne_choisie = -1;
+		int min_cartes_col = 5;
+		for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+			if (this.peutPlacerCarte(ligne, col) && (this.cartes_de_meme_valeur_colonne(valeur, col) < min_cartes_col)) {
+				colonne_choisie = col;
+				min_cartes_col = this.cartes_de_meme_valeur_colonne(valeur, col);
+			}
+		}
+		return colonne_choisie;
+    }
+    
 }

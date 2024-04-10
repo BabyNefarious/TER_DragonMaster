@@ -153,7 +153,7 @@ public class TroisiemeStrategieJoueur1 extends Strategie {
 				for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
 					if (this.plateau.peutPlacerCarte(ligne, col) && (this.plateau.cartes_de_meme_valeur_colonne(3, col) < min_cartes_3_colonne)) {
 						colonne_choisie = col;
-						min_cartes_3_colonne = this.plateau.cartes_de_meme_valeur_ligne(3, col);
+						min_cartes_3_colonne = this.plateau.cartes_de_meme_valeur_colonne(3, col);
 					}
 				}
 				// On ne place la carte que si on a bien trouvé une place possible

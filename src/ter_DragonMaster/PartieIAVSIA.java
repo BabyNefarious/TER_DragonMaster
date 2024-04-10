@@ -11,6 +11,8 @@ public class PartieIAVSIA {
     private ArrayList<Joueur> liste_joueurs;
     private PlateauDeJeu plateau;
     private Joueur vainqueur;
+    private String mainInitialeJoueur0;
+    private String mainInitialeJoueur1;
     private Strategie strat_joueur0;
     private Strategie strat_joueur1;
     private ArrayList<Integer> resultat_par_ligne = new ArrayList<>();
@@ -27,6 +29,8 @@ public class PartieIAVSIA {
         this.liste_joueurs.add(joueur0);
         this.liste_joueurs.add(joueur1);
         new Distribution(this.liste_joueurs, nb_cartes_par_valeur*4, distribution_aleatoire);
+        this.mainInitialeJoueur0 = this.ecrireMain(this.liste_joueurs.get(0).getJeu_du_joueur());
+        this.mainInitialeJoueur1 = this.ecrireMain(this.liste_joueurs.get(1).getJeu_du_joueur());
         this.strat_joueur0 = strat_joueur0;
         this.strat_joueur1 = strat_joueur1;
         this.strat_joueur0.initialiseStrategie(this.plateau, liste_joueurs.get(0));
@@ -226,12 +230,38 @@ public class PartieIAVSIA {
     public int valeurPlusFaibleColonne() {
     	return Collections.min(this.resultat_par_colonne);
     }
+    
+    private String ecrireMain(List<Carte> main) {
+		StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < 4; i++) {
+			for (Carte carte : main) {
+				if (carte.getValeur() == i) {
+					sb.append(carte.getValeur()); 
+					sb.append("|"); // Séparateur
+				}
+			}
+		}
+		sb.deleteCharAt(sb.length() - 1);
+		return sb.toString();
+	}
 
-    public List<Carte> getMainVainqueur() {
-        if (vainqueur != null) {
-            return vainqueur.getJeu_du_joueur();
+    public String getMainVainqueur() {
+        if (vainqueur.getNom().equals("Joueur_0")) {
+            return this.mainInitialeJoueur0;
+        } else if (vainqueur.getNom().equals("Joueur_1")) {
+        	return this.mainInitialeJoueur1;
         } else {
-            return null; // Ajustez en fonction de votre logique en cas d'égalité ou de situation où le vainqueur n'est pas encore déterminé
+            return "";
         }
     }
+
+	public CharSequence getMainPerdant() {
+		if (vainqueur.getNom().equals("Joueur_0")) {
+            return this.mainInitialeJoueur1;
+        } else if (vainqueur.getNom().equals("Joueur_1")) {
+        	return this.mainInitialeJoueur0;
+        } else {
+            return "";
+        }
+	}
 }
