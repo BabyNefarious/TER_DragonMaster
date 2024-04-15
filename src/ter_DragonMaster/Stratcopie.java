@@ -2,7 +2,7 @@ package ter_DragonMaster;
 
 import java.util.ArrayList;
 
-public class CopieurStrategie extends Strategie {
+public class Stratcopie extends Strategie {
 
     private PlateauDeJeu plateau;
     private Joueur joueur;

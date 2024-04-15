@@ -3,7 +3,7 @@ package ter_DragonMaster;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-public class TitouCompact extends Strategie {
+public class TitouCompact_v2 extends Strategie {
 
     private PlateauDeJeu plateau;
     private Joueur joueur;
