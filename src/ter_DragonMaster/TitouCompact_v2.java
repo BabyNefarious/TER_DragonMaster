@@ -9,22 +9,24 @@ public class TitouCompact_v2 extends Strategie {
     private Joueur joueur;
 
     @Override
-    public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
-        this.plateau = plateau;
-        this.joueur = joueur;
-    }
+public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
+    this.plateau = plateau;
+    this.joueur = joueur;
+    // Ajoutez ici toute autre initialisation nécessaire
+}
 
     @Override
-    public void jouerPremiereCarte() {
-        for (Carte carte : joueur.getJeu_du_joueur()) {
-            if ((carte.getValeur() == 2 || carte.getValeur() == 3) &&
-                joueur.compteCartesDeMemeValeur(carte.getValeur()) >= 2) {
-                plateau.placerPremiereCarte(this.joueur, carte);
-                return;
-            }
+public void jouerPremiereCarte() {
+    for (Carte carte : joueur.getJeu_du_joueur()) {
+        if ((carte.getValeur() == 2 || carte.getValeur() == 3) &&
+            joueur.cartes_de_meme_valeur(carte.getValeur()) >= 2) {
+            plateau.placerPremiereCarte(this.joueur, carte);
+            return;
         }
-        super.jouerPremiereCarte();
     }
+    plateau.placerPremiereCarte(this.joueur, joueur.getJeu_du_joueur().get(0));
+}
+
 
     @Override
     public void jouerCarte() {
@@ -44,16 +46,17 @@ public class TitouCompact_v2 extends Strategie {
                         }
                     }
 
-                    if (joueur.compteCartesDeMemeValeur(0) > 0) {
-                        if (plateau.cartes_de_meme_valeur_colonne(0, j) == 1 && joueur.compteCartesDeMemeValeur(0) >= 2) {
+                    if (joueur.cartes_de_meme_valeur(0) > 0) {
+                        if (plateau.cartes_de_meme_valeur_colonne(0, j) == 1 && joueur.cartes_de_meme_valeur(0) >= 2) {
                             plateau.placerCarte(this.joueur, joueur.getJeu_du_joueur().get(0), i, j);
                             return;
                         }
-                        else if (plateau.cartes_de_meme_valeur_colonne(0, j) == 2 && plateau.caseLibre(i, j) && joueur.compteCartesDeMemeValeur(0) >= 1) {
+                        else if (plateau.cartes_de_meme_valeur_colonne(0, j) == 2 && !plateau.caseOccupee(i, j) && joueur.cartes_de_meme_valeur(0) >= 1) {
                             plateau.placerCarte(this.joueur, joueur.getJeu_du_joueur().get(0), i, j);
                             return;
                         }
                     }
+                    
 
                     if (plateau.cartes_de_meme_valeur_colonne(2, j) >= 2 || plateau.cartes_de_meme_valeur_colonne(3, j) >= 2) {
                         for (int k = 0; k < plateau.getTaille(); k++) {
