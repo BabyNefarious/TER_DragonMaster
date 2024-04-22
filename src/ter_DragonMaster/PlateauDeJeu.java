@@ -111,6 +111,13 @@ public class PlateauDeJeu {
         }
     }
     
+    //Enlève une carte du plateau
+    public void enleverCarte(int ligne, int colonne) {
+    	if (this.caseOccupee(ligne, colonne)) {
+    		this.terrain[ligne][colonne] = null;
+    	}
+    }
+    
     public boolean caseOccupee(int ligne, int colonne)
     {
     	if (terrain[ligne][colonne] == null)
@@ -251,7 +258,6 @@ public class PlateauDeJeu {
         System.out.println();
     }
 
-    //TODO
     public int calculer_points_ligne(int ligne) {
     	int resultat = 0;
     	for (int i = 0; i < this.taille; i++) {
@@ -262,11 +268,10 @@ public class PlateauDeJeu {
     	return resultat;
     }
     
-    //TODO
     public int calculer_points_colonne(int colonne) {
     	int resultat = 0;
     	for (int i = 0; i < this.taille; i++) {
-    		if (this.caseOccupee(colonne, i)) {
+    		if (this.caseOccupee(i, colonne)) {
     			resultat += this.terrain[i][colonne].getValeur();
     		}
     	}
