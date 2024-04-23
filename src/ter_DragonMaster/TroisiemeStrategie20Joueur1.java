@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.Random;
 
 //Cette stratégie essaie de mettre toutes les lignes à une valeur supérieure à 20 (Cette stratégie ne marche que pour le joueur 1)
-public class TroisiemeStrategieJoueur1 extends Strategie {
+public class TroisiemeStrategie20Joueur1 extends Strategie {
 	
     private PlateauDeJeu plateau;
     private Joueur joueur;
@@ -163,6 +163,25 @@ public class TroisiemeStrategieJoueur1 extends Strategie {
 				}
 			}
 		}
+		//Si ça ne marche pas, on essaye de placer une carte de valeur 1 là où il y en a déjà une
+				for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+					if (this.joueur.cartes_de_meme_valeur(1) >= 1 && this.plateau.cartes_ligne(ligne) < 4 && this.plateau.cartes_de_meme_valeur_ligne(1, ligne) == 1 && this.plateau.cartes_de_meme_valeur_ligne(2, ligne) <= 1 && this.plateau.cartes_de_meme_valeur_ligne(3, ligne) <= 1) {
+						//On essaye de trouver la colonne avec le moins de 1 possibles
+						int colonne_choisie = -1;
+						int min_cartes_1_colonne = 5;
+						for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+							if (this.plateau.peutPlacerCarte(ligne, col) && (this.plateau.cartes_de_meme_valeur_colonne(1, col) < min_cartes_1_colonne)) {
+								colonne_choisie = col;
+								min_cartes_1_colonne = this.plateau.cartes_de_meme_valeur_colonne(1, col);
+							}
+						}
+						// On ne place la carte que si on a bien trouvé une place possible
+						if (colonne_choisie > -1) {
+							this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(1), ligne, colonne_choisie);
+							return;
+						}
+					}
+				}
 		// Si ça ne marche pas, on essaye de placer une carte de valeur 2 ou 3 sur une colonne n'ayant qu'une seule carte
 		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
 			if (this.joueur.cartes_de_meme_valeur(2) >= 1 && this.plateau.cartes_ligne(ligne) == 1) {
@@ -193,25 +212,6 @@ public class TroisiemeStrategieJoueur1 extends Strategie {
 				// On ne place la carte que si on a bien trouvé une place possible
 				if (colonne_choisie > -1) {
 					this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(3), ligne, colonne_choisie);
-					return;
-				}
-			}
-		}
-		//Si ça ne marche pas, on essaye de placer une carte de valeur 1 là où il y en a déjà une
-		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
-			if (this.joueur.cartes_de_meme_valeur(1) >= 1 && this.plateau.cartes_ligne(ligne) < 4 && this.plateau.cartes_de_meme_valeur_ligne(1, ligne) == 1 && this.plateau.cartes_de_meme_valeur_ligne(2, ligne) <= 1 && this.plateau.cartes_de_meme_valeur_ligne(3, ligne) <= 1) {
-				//On essaye de trouver la colonne avec le moins de 1 possibles
-				int colonne_choisie = -1;
-				int min_cartes_1_colonne = 5;
-				for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
-					if (this.plateau.peutPlacerCarte(ligne, col) && (this.plateau.cartes_de_meme_valeur_colonne(1, col) < min_cartes_1_colonne)) {
-						colonne_choisie = col;
-						min_cartes_1_colonne = this.plateau.cartes_de_meme_valeur_colonne(1, col);
-					}
-				}
-				// On ne place la carte que si on a bien trouvé une place possible
-				if (colonne_choisie > -1) {
-					this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(1), ligne, colonne_choisie);
 					return;
 				}
 			}

@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.Random;
 
 //Cette stratégie essaie de mettre toutes les colonnes à une valeur supérieure à 20 (Cette stratégie ne marche que pour le joueur 0)
-public class TroisiemeStrategieJoueur0 extends Strategie {
+public class TroisiemeStrategie20Joueur0 extends Strategie {
 	
     private PlateauDeJeu plateau;
     private Joueur joueur;
@@ -99,6 +99,17 @@ public class TroisiemeStrategieJoueur0 extends Strategie {
 				}
 			}
 		}
+		//Si ça ne marche pas, on essaye de placer une carte de valeur 1 là où il y en a déjà une
+				for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+					if (this.joueur.cartes_de_meme_valeur(1) >= 1 && this.plateau.cartes_colonne(col) < 4 && this.plateau.cartes_de_meme_valeur_colonne(1, col) == 1 && this.plateau.cartes_de_meme_valeur_colonne(2, col) <= 1 && this.plateau.cartes_de_meme_valeur_colonne(3, col) <= 1) {
+						//On essaye de trouver la ligne avec le moins de 1 possibles
+						int ligne_choisie = this.plateau.ligne_moins_de_cartes(1, col);
+						if (ligne_choisie > -1) {
+							this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(1), ligne_choisie, col);
+							return;
+						}
+					}
+				}
 		// Si ça ne marche pas, on essaye de placer une carte de valeur 2 ou 3 sur une colonne n'ayant qu'une seule carte
 		for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
 			if (this.joueur.cartes_de_meme_valeur(2) >= 1 && this.plateau.cartes_colonne(col) == 1) {
@@ -117,17 +128,7 @@ public class TroisiemeStrategieJoueur0 extends Strategie {
 				}
 			}
 		}
-		//Si ça ne marche pas, on essaye de placer une carte de valeur 1 là où il y en a déjà une
-		for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
-			if (this.joueur.cartes_de_meme_valeur(1) >= 1 && this.plateau.cartes_colonne(col) < 4 && this.plateau.cartes_de_meme_valeur_colonne(1, col) == 1 && this.plateau.cartes_de_meme_valeur_colonne(2, col) <= 1 && this.plateau.cartes_de_meme_valeur_colonne(3, col) <= 1) {
-				//On essaye de trouver la ligne avec le moins de 1 possibles
-				int ligne_choisie = this.plateau.ligne_moins_de_cartes(1, col);
-				if (ligne_choisie > -1) {
-					this.plateau.placerCarte(this.joueur, this.joueur.carte_valeur(1), ligne_choisie, col);
-					return;
-				}
-			}
-		}	
+			
 		// Si ça ne marche pas, one essaye de trouver une paire de cartes de même valeur et de les placer dans la même colonne, la plus vide de préférence (on en place une et la stratégie la verra au prochain tour)
 		for (int i = 3; i >= 1; i--) {
 			if (this.joueur.cartes_de_meme_valeur(i) >= 2) {
