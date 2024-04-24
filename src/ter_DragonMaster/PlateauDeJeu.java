@@ -112,8 +112,9 @@ public class PlateauDeJeu {
     }
     
     //Enlève une carte du plateau
-    public void enleverCarte(int ligne, int colonne) {
+    public void enleverCarte(Joueur joueur, int ligne, int colonne) {
     	if (this.caseOccupee(ligne, colonne)) {
+    		joueur.getJeu_du_joueur().add(this.terrain[ligne][colonne]);
     		this.terrain[ligne][colonne] = null;
     	}
     }
@@ -259,23 +260,23 @@ public class PlateauDeJeu {
     }
 
     public int calculer_points_ligne(int ligne) {
-    	int resultat = 0;
+    	ArrayList<Integer> casesLigne = new ArrayList<Integer>();
     	for (int i = 0; i < this.taille; i++) {
     		if (this.caseOccupee(ligne, i)) {
-    			resultat += this.terrain[ligne][i].getValeur();
+    			casesLigne.add(this.terrain[ligne][i].getValeur());
     		}
     	}
-    	return resultat;
+    	return PartieIAVSIA.calculerPoints(casesLigne);
     }
     
     public int calculer_points_colonne(int colonne) {
-    	int resultat = 0;
+    	ArrayList<Integer> casesColonne = new ArrayList<Integer>();
     	for (int i = 0; i < this.taille; i++) {
     		if (this.caseOccupee(i, colonne)) {
-    			resultat += this.terrain[i][colonne].getValeur();
+    			casesColonne.add(this.terrain[i][colonne].getValeur());
     		}
     	}
-    	return resultat;
+    	return PartieIAVSIA.calculerPoints(casesColonne);
     }
     
     // Retourne le nombre de cartes de même valeur sur une ligne
@@ -379,4 +380,28 @@ public class PlateauDeJeu {
 		return colonne_choisie;
     }
     
+    //Retourne le numéro du joueur gagnant
+    public int calculer_joueur_gagnant() {
+    	int pire_score_ligne = 20000;
+    	int pire_score_colonne = 20000;
+    	for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+    		if (calculer_points_ligne(ligne) < pire_score_ligne && this.cartes_ligne(ligne) == 4) {
+    			pire_score_ligne = calculer_points_ligne(ligne);
+    			if (pire_score_ligne == 0) {
+    			}
+    		}
+    	}
+    	for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+    		if (calculer_points_colonne(col) < pire_score_colonne && this.cartes_colonne(col) == 4) {
+    			pire_score_colonne = calculer_points_colonne(col);
+    		}
+    	}
+    	if (pire_score_ligne > pire_score_colonne) {
+    		return 1;
+    	} else if (pire_score_ligne < pire_score_colonne) {
+    		return 0;
+    	} else {
+    		return -1;
+    	}
+    }
 }
