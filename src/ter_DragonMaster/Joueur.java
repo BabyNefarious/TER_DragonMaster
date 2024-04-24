@@ -97,4 +97,19 @@ public class Joueur {
     	return null;
     }
     
+    public void trierMain() {
+    	int cartes_restantes = this.getJeu_du_joueur().size();
+    	for (int i = 0; i < 4; i++) {
+    		for (int c = 0; c < cartes_restantes; c++) {
+    			if (this.jeu_du_joueur.get(c).getValeur() == i) {
+    				Carte aAjouter = this.getJeu_du_joueur().get(c);
+    				this.getJeu_du_joueur().add(aAjouter);
+    			}			
+    		}
+    	}
+    	for (int i = 0; i < cartes_restantes; i++) {
+    		this.jeu_du_joueur.remove(0);
+    	}
+    }
+    
 }
