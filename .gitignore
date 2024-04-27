@@ -1,2 +1,9 @@
 data/results.csv
 bin/
+bin/ter_DragonMaster/Carte.class
+bin/ter_DragonMaster/Joueur.class
+bin/ter_DragonMaster/Carte.class
+bin/ter_DragonMaster/Joueur.class
+bin/ter_DragonMaster/PartieHumainVSIA.class
+bin/ter_DragonMaster/PartieIAVSIA.class
+bin/ter_DragonMaster/PlateauDeJeu.class
