@@ -305,7 +305,7 @@ public class PlateauDeJeu {
     public int cartes_de_meme_valeur_plateau(int valeur) {
     	int resultat = 0;
     	for (int i = 0; i < PlateauDeJeu.taille; i++) {
-    		resultat += this.cartes_de_meme_valeur_ligne(i, valeur);
+    		resultat += this.cartes_de_meme_valeur_ligne(valeur, i);
     	}
     	return resultat;
     }
@@ -403,5 +403,15 @@ public class PlateauDeJeu {
     	} else {
     		return -1;
     	}
+    }
+    
+    //Permet de placer une carte sans joueur
+    public void placer_carte_sans_joueur(Carte carte, int ligne, int colonne) {
+    	this.terrain[ligne][colonne] = carte;
+    }
+    
+    //Permet d'enlever une carte sans joueur
+    public void enlever_carte_sans_joueur(int ligne, int colonne) {
+    	this.terrain[ligne][colonne] = null;
     }
 }

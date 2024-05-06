@@ -34,9 +34,6 @@ public class PartieIAVSIA {
         this.strat_joueur0 = strat_joueur0;
         this.strat_joueur1 = strat_joueur1;
         this.strat_joueur0.initialiseStrategie(this.plateau, liste_joueurs.get(0));
-        if (this.strat_joueur0 instanceof StrategieDerniersToursJoueur0) {
-        	((StrategieDerniersToursJoueur0) this.strat_joueur0).initialiseAdversaire(joueur1);
-        }
         this.strat_joueur1.initialiseStrategie(this.plateau, liste_joueurs.get(1));
     }
 
