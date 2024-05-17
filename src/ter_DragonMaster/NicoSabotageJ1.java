@@ -1,4 +1,4 @@
-public class Sabotage extends Strategie {
+public class NicoSabotageJ1 extends Strategie {
 
     private PlateauDeJeu plateau;
     private Joueur joueur;
