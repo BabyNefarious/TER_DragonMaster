@@ -5,7 +5,7 @@ public class ValeurMinV2Joueur1 extends Strategie {
 	private Joueur joueur;
 	private PlateauDeJeu plateau;
 	
-	int SAUVEE = 15; //Score à partir duquel on considère une colonne comme sauvée
+	int SAUVEE = 20; //Score à partir duquel on considère une colonne comme sauvée
 
 	@Override
 	public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {

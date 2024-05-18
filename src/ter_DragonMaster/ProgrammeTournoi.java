@@ -4,7 +4,7 @@ public class ProgrammeTournoi {
 
 	static public void main (String[] args) {
 		
-		Strategie s1 = new ValeurMin_20Joueur0();
+		Strategie s1 = new ValeurMin_10Joueur0();
 		Strategie s2 = new ValeurMinV2Joueur1();
 		int iterations = 1000;
 		boolean distribution_aleatoire = true;
