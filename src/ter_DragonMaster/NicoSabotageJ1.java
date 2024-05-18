@@ -29,8 +29,8 @@ public class NicoSabotageJ1 extends Strategie {
 
         // Recherche de la colonne cible offensive
         for (int j = 0; j < plateau.getTaille(); j++) {
-            int valeurColonne = plateau.valeurColonneAdverse(j);
-            int nbCartes = plateau.nbCartesColonneAdverse(j);
+            int valeurColonne = plateau.calculer_points_colonne(j);
+            int nbCartes = plateau.cartes_colonne(j);
             int priorite = calculerPriorite(valeurColonne, nbCartes);
 
             if (priorite > maxPrioriteOffensive) {
@@ -41,8 +41,8 @@ public class NicoSabotageJ1 extends Strategie {
 
         // Recherche de la colonne cible défensive
         for (int j = 0; j < plateau.getTaille(); j++) {
-            int valeurColonne = plateau.valeurColonne(j);
-            int nbCartes = plateau.nbCartesColonne(j);
+            int valeurColonne = plateau.calculer_points_colonne(j);
+            int nbCartes = plateau.cartes_colonne(j);
             int priorite = calculerPriorite(valeurColonne, nbCartes);
 
             if (priorite > maxPrioriteDefensive) {

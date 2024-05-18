@@ -1,6 +1,8 @@
 package ter_DragonMaster;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -382,27 +384,30 @@ public class PlateauDeJeu {
     
     //Retourne le numéro du joueur gagnant
     public int calculer_joueur_gagnant() {
-    	int pire_score_ligne = 20000;
-    	int pire_score_colonne = 20000;
-    	for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
-    		if (calculer_points_ligne(ligne) < pire_score_ligne && this.cartes_ligne(ligne) == 4) {
-    			pire_score_ligne = calculer_points_ligne(ligne);
-    			if (pire_score_ligne == 0) {
-    			}
-    		}
-    	}
-    	for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
-    		if (calculer_points_colonne(col) < pire_score_colonne && this.cartes_colonne(col) == 4) {
-    			pire_score_colonne = calculer_points_colonne(col);
-    		}
-    	}
-    	if (pire_score_ligne > pire_score_colonne) {
-    		return 1;
-    	} else if (pire_score_ligne < pire_score_colonne) {
-    		return 0;
-    	} else {
-    		return -1;
-    	}
+    	ArrayList<Integer> scores_colonne = new ArrayList<Integer>();
+        ArrayList<Integer> scores_ligne = new ArrayList<Integer>();
+        for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+        	if (this.cartes_ligne(ligne) == 4) {
+        		scores_ligne.add(calculer_points_ligne(ligne));
+        	}
+        }
+        for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+        	if (this.cartes_colonne(col) == 4) {
+        		scores_colonne.add(calculer_points_colonne(col));
+        	}
+        }
+        Collections.sort(scores_ligne);
+        Collections.sort(scores_colonne);
+        int i = 0;
+        while (i < 4) {
+        	if (scores_ligne.get(i) < scores_colonne.get(i)) {
+            	return 0;
+            } else if (scores_ligne.get(i) > scores_colonne.get(i)) {
+            	return 1;
+            }
+        	i += 1;
+        }
+        return -1;
     }
     
     //Permet de placer une carte sans joueur
@@ -413,5 +418,25 @@ public class PlateauDeJeu {
     //Permet d'enlever une carte sans joueur
     public void enlever_carte_sans_joueur(int ligne, int colonne) {
     	this.terrain[ligne][colonne] = null;
+    }
+    
+    //Verifie si une colonne contient une case jouable
+    public boolean peutJouerColonne(int col) {
+    	for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+    		if (peutPlacerCarte(ligne, col)) {
+    			return true;
+    		}
+    	}
+    	return false;
+    }
+    
+  //Verifie si une ligne contient une case jouable
+    public boolean peutJouerLigne(int ligne) {
+    	for (int col = 0; col < PlateauDeJeu.getTaille(); col++) {
+    		if (peutPlacerCarte(ligne, col)) {
+    			return true;
+    		}
+    	}
+    	return false;
     }
 }
