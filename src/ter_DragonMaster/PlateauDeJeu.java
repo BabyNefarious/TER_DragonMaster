@@ -118,6 +118,12 @@ public class PlateauDeJeu {
     	if (this.caseOccupee(ligne, colonne)) {
     		joueur.getJeu_du_joueur().add(this.terrain[ligne][colonne]);
     		this.terrain[ligne][colonne] = null;
+    		if (cartes_colonne(colonne) == 0) {
+        		enleverColonnesInterdites(colonne);
+        	}
+        	if (cartes_ligne(ligne) == 0) {
+        		enleverLignesInterdites(ligne);
+        	}
     	}
     }
     
@@ -156,6 +162,26 @@ public class PlateauDeJeu {
                 colonnes_interdites.add(colonne + 4); // Marquer la colonne � 4 cases de distance comme interdite
             } else if (colonne >= 4) {
             	colonnes_interdites.add(colonne - 4); // Marquer la colonne � 4 cases de distance comme interdite
+            }
+        }
+    }
+    
+    private void enleverColonnesInterdites(int colonne) {
+    	if (colonnes_interdites.contains(colonne)) {
+            if (colonne <= 2) {
+                colonnes_interdites.remove(colonne + 4); // Marquer la colonne � 4 cases de distance comme interdite
+            } else if (colonne >= 4) {
+            	colonnes_interdites.remove(colonne - 4); // Marquer la colonne � 4 cases de distance comme interdite
+            }
+        }
+    }
+    
+    private void enleverLignesInterdites(int ligne) {
+    	if (lignes_interdites.contains(ligne)) {
+            if (ligne <= 2) {
+            	lignes_interdites.remove(ligne + 4); // Marquer la ligne � 4 cases de distance comme interdite
+            } else if (ligne >= 4) {
+            	lignes_interdites.remove(ligne - 4); // Marquer la ligne � 4 cases de distance comme interdite
             }
         }
     }
@@ -413,11 +439,19 @@ public class PlateauDeJeu {
     //Permet de placer une carte sans joueur
     public void placer_carte_sans_joueur(Carte carte, int ligne, int colonne) {
     	this.terrain[ligne][colonne] = carte;
+    	mettreAJourColonnesInterdites(colonne);
+		mettreAJourLignesInterdites(ligne);
     }
     
     //Permet d'enlever une carte sans joueur
     public void enlever_carte_sans_joueur(int ligne, int colonne) {
     	this.terrain[ligne][colonne] = null;
+    	if (cartes_colonne(colonne) == 0) {
+    		enleverColonnesInterdites(colonne);
+    	}
+    	if (cartes_ligne(ligne) == 0) {
+    		enleverLignesInterdites(ligne);
+    	}
     }
     
     //Verifie si une colonne contient une case jouable
