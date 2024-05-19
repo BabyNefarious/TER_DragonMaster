@@ -410,6 +410,9 @@ public class PlateauDeJeu {
     
     //Retourne le numéro du joueur gagnant
     public int calculer_joueur_gagnant() {
+    	if (cartes_plateau() != 16) {
+    		System.out.println("zsdfghjhgbn");
+    	}
     	ArrayList<Integer> scores_colonne = new ArrayList<Integer>();
         ArrayList<Integer> scores_ligne = new ArrayList<Integer>();
         for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
@@ -472,5 +475,14 @@ public class PlateauDeJeu {
     		}
     	}
     	return false;
+    }
+    
+    //Nombre de cartes
+    public int cartes_plateau() {
+    	int resultat = 0;
+    	for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
+    		resultat += cartes_ligne(ligne);
+    	}
+    	return resultat;
     }
 }

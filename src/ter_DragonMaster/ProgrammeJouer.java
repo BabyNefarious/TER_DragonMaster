@@ -3,7 +3,7 @@ package ter_DragonMaster;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ProgrammePrincipal {
+public class ProgrammeJouer {
 
 	public static void main(String[] args) {
 		

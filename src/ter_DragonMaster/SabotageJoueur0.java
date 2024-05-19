@@ -8,8 +8,8 @@ public class SabotageJoueur0 extends Strategie {
     private Joueur joueur;
 
     Strategie STRATEGIE_DE_BASE = new ValeurMinV2Joueur0();
-    int SEUIL_SABOTAGE = 10;
-    int PRIORITE_MIN = 4;
+    int SEUIL_SABOTAGE = 15;
+    int PRIORITE_MIN = 3;
     
     @Override
     public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {

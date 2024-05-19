@@ -5,7 +5,7 @@ public class ValeurMinV2Joueur0 extends Strategie {
 	private Joueur joueur;
 	private PlateauDeJeu plateau;
 	
-	int SAUVEE = 20; //Score à partir duquel on considère une colonne comme sauvée
+	int SAUVEE = 15; //Score à partir duquel on considère une colonne comme sauvée
 
 	@Override
 	public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
@@ -36,8 +36,9 @@ public class ValeurMinV2Joueur0 extends Strategie {
 		}
 		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne ++) {
 			if (plateau.calculer_points_ligne(ligne) < SAUVEE && plateau.cartes_ligne(ligne) == 3) {
-				jouerOffensif();
-				return;
+				if (jouerOffensif()) {
+					return;
+				}
 			}
 		}
 		jouerDefensif();
@@ -123,35 +124,36 @@ public class ValeurMinV2Joueur0 extends Strategie {
 	}
 	
 	//Sabotage
-	private void jouerOffensif() {
+	private boolean jouerOffensif() {
 		// On cherche si il y a une ligne que l'on peut saboter avec un 0
 		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
 			if (plateau.cartes_ligne(ligne) == 3 && joueur.cartes_de_meme_valeur(0) >= 1 && plateau.cartes_de_meme_valeur_ligne(0, ligne) <= 1 && plateau.calculer_points_ligne(ligne) < SAUVEE) {
 				choisir_meilleure_colonne(ligne, 0);
-				return;
+				return true;
 			}
 		}
 		//On cherche si il y a une ligne que l'on peut saboter avec un 1
 		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
 			if (plateau.cartes_ligne(ligne) == 3 && joueur.cartes_de_meme_valeur(1) >= 1 && plateau.cartes_de_meme_valeur_ligne(1, ligne) == 0 && plateau.calculer_points_ligne(ligne) < SAUVEE) {
 				choisir_meilleure_colonne(ligne, 1);
-				return;
+				return true;
 			}
 		}
 		//On cherche si il y a une ligne que l'on peut saboter avec un 2
 		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
 			if (plateau.cartes_ligne(ligne) == 3 && joueur.cartes_de_meme_valeur(2) >= 1 && plateau.cartes_de_meme_valeur_ligne(2, ligne) == 0 && plateau.calculer_points_ligne(ligne) < SAUVEE) {
 				choisir_meilleure_colonne(ligne, 2);
-				return;
+				return true;
 			}
 		}
 		//On cherche si il y a une ligne que l'on peut saboter avec un 3
 		for (int ligne = 0; ligne < PlateauDeJeu.getTaille(); ligne++) {
 			if (plateau.cartes_ligne(ligne) == 3 && joueur.cartes_de_meme_valeur(3) >= 1 && plateau.cartes_de_meme_valeur_ligne(3, ligne) == 0 && plateau.calculer_points_ligne(ligne) < SAUVEE) {
 				choisir_meilleure_colonne(ligne, 3);
-				return;
+				return true;
 			}
 		}
+		return false;
 	}
 	
 	private void choisir_meilleure_ligne(int col, int valeur) {

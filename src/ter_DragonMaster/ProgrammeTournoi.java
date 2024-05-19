@@ -6,7 +6,7 @@ public class ProgrammeTournoi {
 		
 		Strategie s1 = new Aleatoire();
 		Strategie s2 = new SabotageJoueur1();
-		int iterations = 1000;
+		int iterations = 10000;
 		boolean distribution_aleatoire = true;
 		int nb_cartes_par_valeur = 5;
 		boolean afficherResultats = false;

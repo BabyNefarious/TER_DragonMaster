@@ -6,8 +6,8 @@ public class FinalJoueur0 extends Strategie {
 	private PlateauDeJeu plateau;
     private Joueur joueur;
 
-    int NOMBRE_DE_TOURS_POUR_ENDGAME = 3;
-    Strategie STRATEGIE_INITIALE = new ValeurMin_20Joueur0();
+    int NOMBRE_DE_TOURS_POUR_ENDGAME = 2;
+    Strategie STRATEGIE_INITIALE = new ValeurMinV2Joueur0();
     
 	@Override
 	public void initialiseStrategie(PlateauDeJeu plateau, Joueur joueur) {
